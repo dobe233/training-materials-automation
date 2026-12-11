@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>7.3</LangVersion>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ExcelTemplateAutomationTool.Core\ExcelTemplateAutomationTool.Core.csproj" />
+    <ProjectReference Include="..\ExcelTemplateAutomationTool.Config\ExcelTemplateAutomationTool.Config.csproj" />
+    <ProjectReference Include="..\ExcelTemplateAutomationTool.Excel\ExcelTemplateAutomationTool.Excel.csproj" />
+    <ProjectReference Include="..\ExcelTemplateAutomationTool.Word\ExcelTemplateAutomationTool.Word.csproj" />
+    <ProjectReference Include="..\ExcelTemplateAutomationTool.Data\ExcelTemplateAutomationTool.Data.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\Data\building_rooms.csv" Link="Data\building_rooms.csv" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\Data\building_rooms.csv')" />
+    <None Include="..\Templates\SignIn\签到表.xlsx" Link="Templates\SignIn\签到表.xlsx" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\Templates\SignIn\签到表.xlsx')" />
+    <None Include="..\Templates\SignIn\config.json" Link="Templates\SignIn\config.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\Templates\SignIn\config.json')" />
+    <None Include="..\Templates\SignIn\personnel-mapping.json" Link="Templates\SignIn\personnel-mapping.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\Templates\SignIn\personnel-mapping.json')" />
+    <None Include="..\Templates\Manual\**\*" Link="Templates\Manual\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\Templates\SeatCard\座位牌模板.docx" Link="Templates\SeatCard\座位牌模板.docx" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\Templates\SeatCard\座位牌模板.docx')" />
+    <None Include="..\Templates\SeatCard\config.json" Link="Templates\SeatCard\config.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\Templates\SeatCard\config.json')" />
+  </ItemGroup>
+</Project>

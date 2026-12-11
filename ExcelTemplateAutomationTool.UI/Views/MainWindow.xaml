@@ -1,0 +1,751 @@
+<Window x:Class="ExcelTemplateAutomationTool.UI.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:views="clr-namespace:ExcelTemplateAutomationTool.UI.Views"
+        Title="手册自动化" Width="1600" Height="900" MinWidth="1280" MinHeight="720"
+        WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize"
+        Background="#F3F3F3" FontFamily="Microsoft YaHei UI" UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="48" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="8"/>
+    </shell:WindowChrome.WindowChrome>
+    <Window.Resources>
+        <SolidColorBrush x:Key="TextPrimary" Color="#1B1B1B"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#616161"/>
+        <SolidColorBrush x:Key="Accent" Color="#0067C0"/>
+        <SolidColorBrush x:Key="Surface" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="Stroke" Color="#E5E5E5"/>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibility"/>
+        <DataTemplate x:Key="PriorityNumberTemplate">
+            <StackPanel Orientation="Horizontal"><TextBlock Text="第"/><TextBlock Text="{Binding}"/></StackPanel>
+        </DataTemplate>
+
+        <Style x:Key="BaseButton" TargetType="Button">
+            <Setter Property="Height" Value="36"/><Setter Property="Padding" Value="14,0"/>
+            <Setter Property="Margin" Value="0,0,8,0"/><Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="#1B1B1B"/><Setter Property="BorderBrush" Value="#D2D2D2"/>
+            <Setter Property="BorderThickness" Value="1"/><Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ButtonBorder" Property="Opacity" Value="0.88"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="ButtonBorder" Property="Opacity" Value="0.72"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="ButtonBorder" Property="Opacity" Value="0.42"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+            <Setter Property="Background" Value="#0067C0"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="#0067C0"/>
+            <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#005A9E"/></Trigger></Style.Triggers>
+        </Style>
+        <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+            <Setter Property="Foreground" Value="#C42B1C"/><Setter Property="BorderBrush" Value="#E7B6B1"/><Setter Property="Background" Value="#FFF9F8"/>
+        </Style>
+        <Style x:Key="Win11ComboBoxItem" TargetType="ComboBoxItem">
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="Margin" Value="4,2"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="ItemSurface" Background="Transparent" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                            <Grid>
+                                <Border x:Name="SelectionIndicator" Width="3" Height="16" CornerRadius="2" Background="{StaticResource Accent}" HorizontalAlignment="Left" Visibility="Collapsed"/>
+                                <ContentPresenter Margin="9,0,3,0" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="ItemSurface" Property="Background" Value="#F0F0F0"/></Trigger>
+                            <Trigger Property="IsSelected" Value="True"><Setter TargetName="ItemSurface" Property="Background" Value="#E9F2FA"/><Setter TargetName="SelectionIndicator" Property="Visibility" Value="Visible"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="ItemSurface" Property="Opacity" Value="0.45"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Win11ComboBox" TargetType="ComboBox">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Padding" Value="10,0,32,0"/>
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="#C8C8C8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="ItemContainerStyle" Value="{StaticResource Win11ComboBoxItem}"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="ScrollViewer.CanContentScroll" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                                <Grid>
+                                    <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                                    <TextBlock x:Name="Chevron" Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="10" Foreground="#5D5D5D" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,11,0" IsHitTestVisible="False"/>
+                                    <ToggleButton Background="Transparent" BorderThickness="0" Focusable="False" IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                                        <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"/></ControlTemplate></ToggleButton.Template>
+                                    </ToggleButton>
+                                </Grid>
+                            </Border>
+                            <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+                                <Border MinWidth="{TemplateBinding ActualWidth}" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" CornerRadius="7" Margin="0,4,0,8" Padding="0,3">
+                                    <Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="3" Direction="270" Opacity="0.18"/></Border.Effect>
+                                    <ScrollViewer MaxHeight="240" CanContentScroll="True" VerticalScrollBarVisibility="Auto"><ItemsPresenter/></ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="#8A8A8A"/><Setter TargetName="Chrome" Property="Background" Value="#FCFCFC"/></Trigger>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource Accent}"/><Setter TargetName="Chrome" Property="BorderThickness" Value="1,1,1,2"/></Trigger>
+                            <Trigger Property="IsDropDownOpen" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource Accent}"/><Setter TargetName="Chrome" Property="BorderThickness" Value="1,1,1,2"/><Setter TargetName="Chevron" Property="Text" Value="&#xE70E;"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Chrome" Property="Opacity" Value="0.45"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Win11PriorityComboBox" TargetType="ComboBox" BasedOn="{StaticResource Win11ComboBox}">
+            <Setter Property="Width" Value="64"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="9,0,26,0"/>
+            <Setter Property="Background" Value="#FAFAFA"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style x:Key="Win11SegmentButton" TargetType="Button">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="SegmentSurface" Background="{TemplateBinding Background}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="SegmentSurface" Property="Background" Value="#EAEAEA"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="SegmentSurface" Property="Background" Value="#DFDFDF"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="SegmentSurface" Property="Opacity" Value="0.42"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="BuildingChoiceGroup" TargetType="Border">
+            <Setter Property="Height" Value="60"/>
+            <Setter Property="Background" Value="#FBFBFB"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="Padding" Value="3"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+        <Style x:Key="BuildingChoiceButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+            <Setter Property="Height" Value="52"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style x:Key="TitleButton" TargetType="Button">
+            <Setter Property="Width" Value="46"/><Setter Property="Height" Value="48"/><Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/><Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="10"/>
+            <Setter Property="shell:WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="B" Background="{TemplateBinding Background}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="#E8E8E8"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.7"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+        </Style>
+        <Style x:Key="CloseButton" TargetType="Button" BasedOn="{StaticResource TitleButton}">
+            <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#C42B1C"/><Setter Property="Foreground" Value="White"/></Trigger></Style.Triggers>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="38"/><Setter Property="Padding" Value="11,0"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#C8C8C8"/><Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#E5E5E5"/><Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/><Setter Property="HorizontalGridLinesBrush" Value="#EEEEEE"/>
+            <Setter Property="VerticalGridLinesBrush" Value="Transparent"/><Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="RowHeaderWidth" Value="0"/><Setter Property="RowHeight" Value="38"/><Setter Property="ColumnHeaderHeight" Value="38"/>
+            <Setter Property="AlternatingRowBackground" Value="#FAFAFA"/><Setter Property="SelectionMode" Value="Extended"/>
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#F8F8F8"/><Setter Property="Foreground" Value="#525252"/><Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderBrush" Value="#E5E5E5"/><Setter Property="BorderThickness" Value="0,0,0,1"/><Setter Property="Padding" Value="10,0"/>
+        </Style>
+        <Style TargetType="DataGridCell"><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="10,0"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
+        <Style TargetType="TabControl"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/></Style>
+        <Style TargetType="TabItem">
+            <Setter Property="Foreground" Value="#5C5C5C"/><Setter Property="FontSize" Value="14"/><Setter Property="Padding" Value="16,9"/>
+            <Setter Property="Margin" Value="0,0,4,0"/><Setter Property="Template"><Setter.Value>
+                <ControlTemplate TargetType="TabItem">
+                    <Border x:Name="TabBorder" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True"><Setter TargetName="TabBorder" Property="Background" Value="#E9F2FA"/><Setter Property="Foreground" Value="#005A9E"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="TabBorder" Property="Background" Value="#ECECEC"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value></Setter>
+        </Style>
+        <Style x:Key="RoomTileToggle" TargetType="ToggleButton">
+            <Setter Property="Width" Value="58"/>
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Margin" Value="0,0,5,5"/>
+            <Setter Property="Padding" Value="5,3"/>
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#D8D8D8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="Tile" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tile" Property="BorderBrush" Value="#0067C0"/><Setter TargetName="Tile" Property="Background" Value="#F5FAFF"/></Trigger>
+                            <Trigger Property="IsChecked" Value="True"><Setter TargetName="Tile" Property="Background" Value="#E9F2FA"/><Setter TargetName="Tile" Property="BorderBrush" Value="#0067C0"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Tile" Property="Opacity" Value="0.45"/></Trigger>
+                            <DataTrigger Binding="{Binding IsLocked}" Value="True"><Setter TargetName="Tile" Property="Background" Value="#E5E5E5"/><Setter TargetName="Tile" Property="BorderBrush" Value="#B8B8B8"/><Setter Property="Foreground" Value="#777777"/><Setter Property="Cursor" Value="Arrow"/></DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Win11CalendarDayButton" TargetType="CalendarDayButton">
+            <Setter Property="Width" Value="34"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Margin" Value="1"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#202020"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CalendarDayButton">
+                        <Border x:Name="DayBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="16">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="DayBorder" Property="Background" Value="#EDEDED"/></Trigger>
+                            <Trigger Property="IsToday" Value="True"><Setter TargetName="DayBorder" Property="BorderBrush" Value="#0067C0"/></Trigger>
+                            <Trigger Property="IsSelected" Value="True"><Setter TargetName="DayBorder" Property="Background" Value="#0067C0"/><Setter TargetName="DayBorder" Property="BorderBrush" Value="#0067C0"/><Setter Property="Foreground" Value="White"/></Trigger>
+                            <Trigger Property="IsInactive" Value="True"><Setter Property="Foreground" Value="#999999"/></Trigger>
+                            <Trigger Property="IsBlackedOut" Value="True"><Setter Property="Opacity" Value="0.28"/><Setter Property="IsHitTestVisible" Value="False"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.28"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Win11CalendarButton" TargetType="CalendarButton">
+            <Setter Property="Width" Value="72"/>
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CalendarButton">
+                        <Border x:Name="MonthBorder" Background="{TemplateBinding Background}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="MonthBorder" Property="Background" Value="#EDEDED"/></Trigger>
+                            <Trigger Property="IsInactive" Value="True"><Setter Property="Opacity" Value="0.35"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Win11Calendar" TargetType="Calendar">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontFamily" Value="Microsoft YaHei UI"/>
+            <Setter Property="CalendarDayButtonStyle" Value="{StaticResource Win11CalendarDayButton}"/>
+            <Setter Property="CalendarButtonStyle" Value="{StaticResource Win11CalendarButton}"/>
+        </Style>
+        <Style x:Key="Win11DatePicker" TargetType="DatePicker">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#202020"/>
+            <Setter Property="BorderBrush" Value="#C8C8C8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="SelectedDateFormat" Value="Short"/>
+            <Setter Property="CalendarStyle" Value="{StaticResource Win11Calendar}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DatePicker">
+                        <Grid>
+                            <Border x:Name="PickerBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="34"/></Grid.ColumnDefinitions>
+                                    <DatePickerTextBox x:Name="PART_TextBox" Background="Transparent" BorderThickness="0" Padding="9,0,2,0" VerticalContentAlignment="Center"/>
+                                    <Button x:Name="PART_Button" Grid.Column="1" Background="Transparent" BorderThickness="0" Focusable="False" Cursor="Hand" ToolTip="选择日期">
+                                        <TextBlock Text="&#xE787;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="#606060" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Button>
+                                </Grid>
+                            </Border>
+                            <Popup x:Name="PART_Popup" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_TextBox}" AllowsTransparency="True" StaysOpen="False" IsOpen="{TemplateBinding IsDropDownOpen}">
+                                <Border Background="White" BorderBrush="#D2D2D2" BorderThickness="1" CornerRadius="8" Padding="8" Margin="0,4,0,0">
+                                    <Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="4" Opacity="0.18"/></Border.Effect>
+                                    <Calendar x:Name="PART_Calendar" Style="{StaticResource Win11Calendar}"/>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="PickerBorder" Property="BorderBrush" Value="#0067C0"/><Setter TargetName="PickerBorder" Property="BorderThickness" Value="1,1,1,2"/></Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="PickerBorder" Property="BorderBrush" Value="#8A8A8A"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="PickerBorder" Property="Opacity" Value="0.45"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="#F3F3F3" BorderBrush="#D8D8D8" BorderThickness="1" CornerRadius="8">
+        <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="48"/><RowDefinition Height="*"/><RowDefinition Height="44"/></Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Background="#F3F3F3" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="18,0,0,0">
+                    <Border Width="24" Height="24" CornerRadius="5" Background="#0067C0" Margin="0,0,10,0">
+                        <TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12"/>
+                    </Border>
+                    <TextBlock Text="手册自动化" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{StaticResource TextPrimary}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Style="{StaticResource TitleButton}" Content="&#xE921;" Click="MinimizeButton_Click" ToolTip="最小化"/>
+                    <Button Style="{StaticResource TitleButton}" Content="&#xE922;" Click="MaximizeButton_Click" ToolTip="最大化"/>
+                    <Button Style="{StaticResource CloseButton}" Content="&#xE8BB;" Click="CloseButton_Click" ToolTip="关闭"/>
+                </StackPanel>
+            </Grid>
+
+            <Grid Grid.Row="1" Margin="28,12,28,18">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                <Grid Grid.Row="0" Margin="0,0,0,18">
+                    <StackPanel>
+                        <TextBlock Text="办公文档自动化工作台" FontSize="26" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}"/>
+                        <TextBlock Text="生成签到表、座位牌与学员手册，管理住宿信息" Foreground="{StaticResource TextSecondary}" Margin="0,5,0,0"/>
+                    </StackPanel>
+                    <Button HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource BaseButton}" Command="{Binding OpenDebugCommand}" ToolTip="打开文件修改调试画面">
+                        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="14" Margin="0,0,8,0"/><TextBlock Text="调试"/></StackPanel>
+                    </Button>
+                </Grid>
+
+                <TabControl Grid.Row="1" SelectedIndex="{Binding SelectedWorkspaceTabIndex, Mode=TwoWay}">
+                    <TabItem Header="1 资料准备">
+                        <Grid Margin="0,18,0,0">
+                            <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="24">
+                                    <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                        <Border Width="48" Height="48" CornerRadius="8" Background="#E9F2FA" HorizontalAlignment="Left"><TextBlock Text="&#xE8E5;" FontFamily="Segoe MDL2 Assets" Foreground="#0067C0" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                        <StackPanel Grid.Row="1" Margin="0,22,0,18">
+                                            <TextBlock Text="人员名单" FontSize="18" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding PersonnelFileName, Mode=OneWay}" Foreground="{StaticResource TextSecondary}" Margin="0,8,0,0" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding PersonnelPreparationStatus, Mode=OneWay}" Foreground="#0067C0" FontSize="12" Margin="0,6,0,0"/>
+                                            <ProgressBar IsIndeterminate="True" Height="4" Margin="0,14,0,0" Visibility="{Binding IsImportingPersonnel, Converter={StaticResource BooleanToVisibility}}"/>
+                                        </StackPanel>
+                                        <Button Grid.Row="2" Style="{StaticResource PrimaryButton}" Command="{Binding BrowsePersonnelCommand}" Content="选择人员名单" HorizontalAlignment="Left" Margin="0"/>
+                                    </Grid>
+                                </Border>
+                                <Border Grid.Column="2" Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="24">
+                                    <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                        <Border Width="48" Height="48" CornerRadius="8" Background="#EDF6ED" HorizontalAlignment="Left"><TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" Foreground="#0F7B0F" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                        <StackPanel Grid.Row="1" Margin="0,22,0,18">
+                                            <TextBlock Text="课程表" FontSize="18" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding Manual.CourseFileName, Mode=OneWay}" Foreground="{StaticResource TextSecondary}" Margin="0,8,0,0" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding CoursePreparationStatus, Mode=OneWay}" Foreground="#0067C0" FontSize="12" Margin="0,6,0,0"/>
+                                            <ProgressBar IsIndeterminate="True" Height="4" Margin="0,14,0,0" Visibility="{Binding Manual.IsImporting, Converter={StaticResource BooleanToVisibility}}"/>
+                                        </StackPanel>
+                                        <Button Grid.Row="2" Style="{StaticResource PrimaryButton}" Command="{Binding Manual.BrowseCourseCommand}" Content="选择课程表" HorizontalAlignment="Left" Margin="0"/>
+                                    </Grid>
+                                </Border>
+                                <Border Grid.Column="4" Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="24">
+                                    <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                        <Border Width="48" Height="48" CornerRadius="8" Background="#F3EAF8" HorizontalAlignment="Left"><TextBlock Text="&#xE707;" FontFamily="Segoe MDL2 Assets" Foreground="#7A3E9D" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                        <StackPanel Grid.Row="1" Margin="0,22,0,18">
+                                            <TextBlock Text="培训校区" FontSize="18" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding CampusPreparationStatus, Mode=OneWay}" Foreground="#0067C0" FontSize="12" Margin="0,8,0,0"/>
+                                        </StackPanel>
+                                        <Border Grid.Row="2" Background="#F7F7F7" BorderBrush="#E1E1E1" BorderThickness="1" CornerRadius="8" Padding="3">
+                                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="1"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                                <Button Grid.Column="0" Command="{Binding ShowCampusACampusCommand}" Content="示例甲校区"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource Win11SegmentButton}"><Style.Triggers><DataTrigger Binding="{Binding IsCampusACampusSelected}" Value="True"><Setter Property="Background" Value="#0067C0"/><Setter Property="Foreground" Value="White"/></DataTrigger></Style.Triggers></Style></Button.Style></Button>
+                                                <Border Grid.Column="1" Background="#E1E1E1" Margin="0,6"/>
+                                                <Button Grid.Column="2" Command="{Binding ShowCampusBCampusCommand}" Content="示例乙校区"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource Win11SegmentButton}"><Style.Triggers><DataTrigger Binding="{Binding IsCampusBCampusSelected}" Value="True"><Setter Property="Background" Value="#0067C0"/><Setter Property="Foreground" Value="White"/></DataTrigger></Style.Triggers></Style></Button.Style></Button>
+                                            </Grid>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                            <Border Grid.Row="1" Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="18" Margin="0,16,0,0">
+                                <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <UniformGrid Rows="1" Columns="4" Margin="0,0,24,0">
+                                        <StackPanel><TextBlock Text="1 资料" FontWeight="SemiBold"/><TextBlock Text="{Binding PersonnelPreparationStatus}" Foreground="{StaticResource TextSecondary}" FontSize="11"/></StackPanel>
+                                        <StackPanel><TextBlock Text="2 签到表" FontWeight="SemiBold"/><TextBlock Text="{Binding SignInWorkflowStatus}" Foreground="{StaticResource TextSecondary}" FontSize="11"/></StackPanel>
+                                        <StackPanel><TextBlock Text="3 学员手册" FontWeight="SemiBold"/><TextBlock Text="{Binding ManualWorkflowStatus}" Foreground="{StaticResource TextSecondary}" FontSize="11"/></StackPanel>
+                                        <StackPanel><TextBlock Text="4 座位牌" FontWeight="SemiBold"/><TextBlock Text="{Binding SeatCardWorkflowStatus}" Foreground="{StaticResource TextSecondary}" FontSize="11"/></StackPanel>
+                                    </UniformGrid>
+                                    <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" Command="{Binding ContinueToSignInCommand}" Content="进入第2步" Width="132" Margin="0"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
+                    <TabItem Header="2 生成签到表">
+                        <Grid Margin="0,18,0,0">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="2.1*"/><ColumnDefinition Width="20"/><ColumnDefinition Width="1*"/></Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0">
+                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                                <Border Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="22" Margin="0,0,0,16">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <Border Width="48" Height="48" CornerRadius="8" Background="#E9F2FA" Margin="0,0,16,0">
+                                            <TextBlock Text="&#xE8E5;" FontFamily="Segoe MDL2 Assets" Foreground="#0067C0" FontSize="21" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding PersonnelFileName, Mode=OneWay}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Foreground="{StaticResource TextSecondary}" Margin="0,4,0,0"><Run Text="已识别 "/><Run Text="{Binding ImportedRowCount, Mode=OneWay}" FontWeight="Bold" Foreground="#0067C0"/><Run Text=" 人 · 支持 .xls 和 .xlsx"/></TextBlock>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Button Style="{StaticResource BaseButton}" Command="{Binding ClearPersonnelCommand}" ToolTip="清除当前名单"><TextBlock Text="&#xE894;" FontFamily="Segoe MDL2 Assets"/></Button>
+                                            <Button Style="{StaticResource PrimaryButton}" Command="{Binding BrowsePersonnelCommand}">
+                                                <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8E5;" FontFamily="Segoe MDL2 Assets" Margin="0,0,8,0"/><TextBlock Text="选择人员名单"/></StackPanel>
+                                            </Button>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                                <Border Grid.Row="1" Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="18">
+                                    <Grid>
+                                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                                        <TextBlock Text="人员预览" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="2,0,0,13"/>
+                                        <Border Grid.Row="1" Background="#FFF8E6" BorderBrush="#E6B85C" BorderThickness="1" CornerRadius="6" Padding="10,7" Margin="0,0,0,10" Visibility="{Binding HasIgnoredPositionNotice, Converter={StaticResource BooleanToVisibility}}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                <TextBlock Text="{Binding IgnoredPositionNotice}" Foreground="#6B4E00" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                                <CheckBox Grid.Column="1" Content="已确认仅保留单位" IsChecked="{Binding IgnoredPositionsConfirmed, Mode=TwoWay}" VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </Border>
+                                        <DataGrid Grid.Row="2" ItemsSource="{Binding DebugTable.Data.DefaultView, Mode=OneWay}" AutoGenerateColumns="False" CanUserAddRows="False">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="序号" Binding="{Binding [StudentNo]}" Width="54" IsReadOnly="True"/>
+                                                <DataGridTextColumn Header="姓名" Binding="{Binding [Name]}" Width="80" IsReadOnly="True"/>
+                                                <DataGridTextColumn Header="性别" Binding="{Binding [Gender]}" Width="54" IsReadOnly="True"/>
+                                                <DataGridTextColumn Header="单位" Binding="{Binding [Position]}" Width="*" IsReadOnly="True"/>
+                                                <DataGridTextColumn Header="联系电话" Binding="{Binding [Phone]}" Width="105" IsReadOnly="True"/>
+                                                <DataGridTemplateColumn Header="住宿方式" Width="110">
+                                                    <DataGridTemplateColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <ComboBox Style="{StaticResource Win11ComboBox}" Height="30" Padding="9,0,27,0" Margin="4,3" SelectedValue="{Binding [RoomPreference], Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectedValuePath="Content">
+                                                                <ComboBoxItem Content="双人间"/><ComboBoxItem Content="单人间"/>
+                                                            </ComboBox>
+                                                        </DataTemplate>
+                                                    </DataGridTemplateColumn.CellTemplate>
+                                                </DataGridTemplateColumn>
+                                                <DataGridTextColumn Header="房号" Binding="{Binding [RoomNo]}" Width="72" IsReadOnly="True"/>
+                                                <DataGridTextColumn Header="签名" Binding="{Binding [Signature]}" Width="72" IsReadOnly="True"/>
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel Margin="0,0,4,0">
+                                <Border Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="22" Margin="0,0,0,16">
+                                    <StackPanel>
+                                        <TextBlock Text="输出" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}"/>
+                                        <TextBlock Text="{Binding OutputDirectory, StringFormat=文件将保存到：{0}}" Foreground="{StaticResource TextSecondary}" Margin="0,5,0,14" TextWrapping="Wrap"/>
+                                        <Grid Margin="0,0,0,14"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="当前校区" FontWeight="SemiBold"/><TextBlock Text="{Binding SelectedCampusName}" Foreground="#0067C0" FontSize="12" Margin="0,3,0,0"/></StackPanel><Button Grid.Column="1" Style="{StaticResource BaseButton}" Command="{Binding OpenBuildingRoomsCommand}" Content="选择房间" Margin="0"/></Grid>
+                                        <TextBlock Text="班名（留空时从名单读取）" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,8"/>
+                                        <TextBox Text="{Binding ManualTrainingTitle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ToolTip="手动填写时优先使用该班名" Margin="0,0,0,14"/>
+                                        <TextBlock Text="培训日期" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,8"/>
+                                        <Grid Margin="0,0,0,5">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="28"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <DatePicker Grid.Column="0" Style="{StaticResource Win11DatePicker}" Language="zh-CN" SelectedDate="{Binding TrainingStartDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" DisplayDateStart="{Binding MinimumTrainingDate, Mode=OneWay}"/>
+                                            <TextBlock Grid.Column="1" Text="至" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}"/>
+                                            <DatePicker Grid.Column="2" Style="{StaticResource Win11DatePicker}" Language="zh-CN" SelectedDate="{Binding TrainingEndDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" DisplayDateStart="{Binding TrainingEndMinimumDate, Mode=OneWay}"/>
+                                        </Grid>
+                                        <TextBlock Text="{Binding TrainingDateDisplay}" FontSize="11" Foreground="#0067C0" Margin="1,0,0,14" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="住宿分配" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,8"/>
+                                        <Border Background="#F7F7F7" BorderBrush="#E1E1E1" BorderThickness="1" CornerRadius="8" Padding="3" Margin="0,0,0,10">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="1"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                                <Button Grid.Column="0" Style="{StaticResource Win11SegmentButton}" Command="{Binding SetAllDoubleRoomsCommand}" ToolTip="将当前名单全部设为双人间">
+                                                    <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8D4;" FontFamily="Segoe MDL2 Assets" Margin="0,0,7,0"/><TextBlock Text="全部双人间"/></StackPanel>
+                                                </Button>
+                                                <Border Grid.Column="1" Background="#E1E1E1" Margin="0,6"/>
+                                                <Button Grid.Column="2" Style="{StaticResource Win11SegmentButton}" Command="{Binding SetAllSingleRoomsCommand}" ToolTip="将当前名单全部设为单人间">
+                                                    <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" Margin="0,0,7,0"/><TextBlock Text="全部单人间"/></StackPanel>
+                                                </Button>
+                                            </Grid>
+                                        </Border>
+                                        <TextBlock Text="分配顺序：女生优先；同一楼栋从最高层的 01 号开始；单人房优先于独住双人房。双人合住仍按性别分配，奇数时最后一人可独住。" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,14" TextWrapping="Wrap"/>
+                                        <Button Style="{StaticResource BaseButton}" Height="38" Command="{Binding AutoAssignRoomsCommand}" Margin="0,0,0,18">
+                                            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8F1;" FontFamily="Segoe MDL2 Assets" FontSize="15" Margin="0,0,9,0"/><TextBlock Text="自动分房" FontSize="14"/></StackPanel>
+                                        </Button>
+                                        <Expander Header="分房预览" IsExpanded="True" Visibility="{Binding HasAllocationPreview, Converter={StaticResource BooleanToVisibility}}" Margin="0,0,0,16">
+                                            <StackPanel Margin="0,8,0,0">
+                                                <TextBlock Text="{Binding AllocationSummaryText}" Foreground="#0067C0" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                                <DataGrid ItemsSource="{Binding AllocationPreview}" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" MaxHeight="220" HeadersVisibility="Column" FontSize="11">
+                                                    <DataGrid.Columns>
+                                                        <DataGridTextColumn Header="姓名" Binding="{Binding StudentName}" Width="64"/>
+                                                        <DataGridTextColumn Header="性别" Binding="{Binding Gender}" Width="42"/>
+                                                        <DataGridTextColumn Header="方式" Binding="{Binding RoomPreference}" Width="62"/>
+                                                        <DataGridTextColumn Header="校区" Binding="{Binding Campus}" Width="72"/>
+                                                        <DataGridTextColumn Header="楼栋" Binding="{Binding BuildingName}" Width="86"/>
+                                                        <DataGridTextColumn Header="房号" Binding="{Binding RoomNumber}" Width="64"/>
+                                                        <DataGridTextColumn Header="同住人员" Binding="{Binding Roommates}" Width="*"/>
+                                                    </DataGrid.Columns>
+                                                </DataGrid>
+                                            </StackPanel>
+                                        </Expander>
+                                        <CheckBox Content="同时生成 PDF" IsChecked="{Binding ExportPdf}" Margin="0,0,0,18"/>
+                                        <Button Style="{StaticResource PrimaryButton}" Height="44" Command="{Binding GenerateCommand}" Margin="0">
+                                            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE74E;" FontFamily="Segoe MDL2 Assets" FontSize="15" Margin="0,0,9,0"/><TextBlock Text="生成签到表" FontSize="14"/></StackPanel>
+                                        </Button>
+                                        <Button Style="{StaticResource BaseButton}" Height="40" Command="{Binding ContinueToManualCommand}" Content="继续：生成学员手册" Margin="0,8,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="18">
+                                    <StackPanel>
+                                        <TextBlock Text="最近生成" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="2,0,0,12"/>
+                                        <ItemsControl ItemsSource="{Binding History, Mode=OneWay}">
+                                            <ItemsControl.ItemTemplate><DataTemplate>
+                                                <Grid Margin="2,0,2,10"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                                    <Border Width="8" Height="8" CornerRadius="4" Background="#0F7B0F" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                                    <StackPanel Grid.Column="1"><TextBlock Text="{Binding StartTime, Mode=OneWay, StringFormat=MM-dd HH:mm}" Foreground="{StaticResource TextPrimary}"/><TextBlock Text="{Binding OutputFile, Mode=OneWay}" Foreground="{StaticResource TextSecondary}" FontSize="11" TextTrimming="CharacterEllipsis"/></StackPanel>
+                                                </Grid>
+                                            </DataTemplate></ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                            </ScrollViewer>
+                            <Border Grid.ColumnSpan="3" Panel.ZIndex="50" Background="#B8F3F3F3" CornerRadius="8" Visibility="{Binding IsGenerating, Converter={StaticResource BooleanToVisibility}}">
+                                <Border Width="320" Padding="26,24" HorizontalAlignment="Center" VerticalAlignment="Center" Background="White" BorderBrush="#D0D0D0" BorderThickness="1" CornerRadius="8">
+                                    <StackPanel>
+                                        <Border Width="42" Height="42" CornerRadius="8" Background="#E9F2FA" HorizontalAlignment="Center" Margin="0,0,0,14">
+                                            <TextBlock Text="&#xE74E;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="#0067C0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Text="正在生成签到表" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{Binding GenerationProgressText}" FontSize="12" Foreground="{StaticResource TextSecondary}" HorizontalAlignment="Center" Margin="0,6,0,16"/>
+                                        <ProgressBar Height="4" Minimum="0" Maximum="100" Value="{Binding GenerationProgressValue, Mode=OneWay}" Foreground="#0067C0" Background="#E5E5E5" BorderThickness="0"/>
+                                        <TextBlock Text="{Binding GenerationProgressValue, StringFormat={}{0:0}%}" Foreground="#0067C0" FontSize="11" HorizontalAlignment="Center" Margin="0,7,0,8"/>
+                                        <Button Style="{StaticResource BaseButton}" Command="{Binding CancelGenerationCommand}" Content="取消生成" HorizontalAlignment="Center" Margin="0"/>
+                                    </StackPanel>
+                                </Border>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
+                    <TabItem Header="3 生成学员手册">
+                        <views:ManualView DataContext="{Binding Manual}"/>
+                    </TabItem>
+
+                    <TabItem Header="4 生成座位牌">
+                        <views:SeatCardView DataContext="{Binding SeatCard}"/>
+                    </TabItem>
+
+                    <TabItem Header="楼栋信息">
+                        <Grid Margin="0,10,0,0">
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                            <Grid>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Command="{Binding ShowCampusACampusCommand}" Width="190" Height="40" Padding="14,0"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource BaseButton}"><Setter Property="Background" Value="White"/><Style.Triggers><DataTrigger Binding="{Binding IsCampusACampusSelected}" Value="True"><Setter Property="Background" Value="#0067C0"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="#0067C0"/></DataTrigger></Style.Triggers></Style></Button.Style><StackPanel Orientation="Horizontal"><TextBlock Text="示例甲校区" FontWeight="SemiBold"/><TextBlock Margin="8,0,0,0"><Run Text="("/><Run Text="{Binding CampusACampusRoomCount, Mode=OneWay}"/><Run Text="间)"/></TextBlock></StackPanel></Button>
+                                    <Button Command="{Binding ShowCampusBCampusCommand}" Width="190" Height="40" Padding="14,0"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource BaseButton}"><Setter Property="Background" Value="White"/><Style.Triggers><DataTrigger Binding="{Binding IsCampusBCampusSelected}" Value="True"><Setter Property="Background" Value="#0067C0"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="#0067C0"/></DataTrigger></Style.Triggers></Style></Button.Style><StackPanel Orientation="Horizontal"><TextBlock Text="示例乙校区" FontWeight="SemiBold"/><TextBlock Margin="8,0,0,0"><Run Text="("/><Run Text="{Binding CampusBCampusRoomCount, Mode=OneWay}"/><Run Text="间)"/></TextBlock></StackPanel></Button>
+                                </StackPanel>
+                                <Grid HorizontalAlignment="Right" Width="300" VerticalAlignment="Center"><TextBox Text="{Binding BuildingSearchText, UpdateSourceTrigger=PropertyChanged}" Padding="36,0,10,0" ToolTip="搜索当前楼栋的房号、楼层或房型"/><TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" Foreground="#666" Margin="12,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" IsHitTestVisible="False"/></Grid>
+                            </Grid>
+                            <Grid Grid.Row="1" Margin="0,7,0,0">
+                                <StackPanel Orientation="Horizontal" Visibility="{Binding IsCampusACampusSelected, Converter={StaticResource BooleanToVisibility}}">
+                                    <StackPanel Orientation="Horizontal" Width="82" VerticalAlignment="Center" Margin="0,0,8,0"><TextBlock Text="&#xE8CB;" FontFamily="Segoe MDL2 Assets" Foreground="#0067C0" Margin="0,0,7,0" VerticalAlignment="Center"/><TextBlock Text="优先顺序" Foreground="{StaticResource TextSecondary}" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
+                                    <Border Style="{StaticResource BuildingChoiceGroup}" Width="278">
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                            <Button Grid.Column="0" Command="{Binding ShowExampleBuildingABuildingCommand}"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource BuildingChoiceButton}"><Style.Triggers><DataTrigger Binding="{Binding IsExampleBuildingABuildingSelected}" Value="True"><Setter Property="Background" Value="#E9F2FA"/><Setter Property="Foreground" Value="#005A9E"/></DataTrigger></Style.Triggers></Style></Button.Style><StackPanel><TextBlock Text="示例甲栋" FontSize="15" FontWeight="SemiBold"/><TextBlock FontSize="11" Foreground="#666"><Run Text="示例旧楼名甲 · "/><Run Text="{Binding ExampleBuildingABuildingRoomCount, Mode=OneWay}"/><Run Text="间 · 已选 "/><Run Text="{Binding ExampleBuildingASelectedRoomCount, Mode=OneWay}"/></TextBlock></StackPanel></Button>
+                                            <ComboBox Grid.Column="1" Style="{StaticResource Win11PriorityComboBox}" ItemsSource="{Binding CampusAPriorityOptions}" SelectedItem="{Binding ExampleBuildingABuildingPriority, Mode=TwoWay}" ItemTemplate="{StaticResource PriorityNumberTemplate}" ToolTip="示例甲栋分配优先级" Margin="4,0,0,0"/>
+                                        </Grid>
+                                    </Border>
+                                    <Border Style="{StaticResource BuildingChoiceGroup}" Width="278" Margin="0">
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                            <Button Grid.Column="0" Command="{Binding ShowExampleBuildingBBuildingCommand}"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource BuildingChoiceButton}"><Style.Triggers><DataTrigger Binding="{Binding IsExampleBuildingBBuildingSelected}" Value="True"><Setter Property="Background" Value="#E9F2FA"/><Setter Property="Foreground" Value="#005A9E"/></DataTrigger></Style.Triggers></Style></Button.Style><StackPanel><TextBlock Text="示例乙栋" FontSize="15" FontWeight="SemiBold"/><TextBlock FontSize="11" Foreground="#666"><Run Text="示例旧楼名乙 · "/><Run Text="{Binding ExampleBuildingBBuildingRoomCount, Mode=OneWay}"/><Run Text="间 · 已选 "/><Run Text="{Binding ExampleBuildingBSelectedRoomCount, Mode=OneWay}"/></TextBlock></StackPanel></Button>
+                                            <ComboBox Grid.Column="1" Style="{StaticResource Win11PriorityComboBox}" ItemsSource="{Binding CampusAPriorityOptions}" SelectedItem="{Binding ExampleBuildingBBuildingPriority, Mode=TwoWay}" ItemTemplate="{StaticResource PriorityNumberTemplate}" ToolTip="示例乙栋分配优先级" Margin="4,0,0,0"/>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Visibility="{Binding IsCampusBCampusSelected, Converter={StaticResource BooleanToVisibility}}">
+                                    <StackPanel Orientation="Horizontal" Width="82" VerticalAlignment="Center" Margin="0,0,8,0"><TextBlock Text="&#xE8CB;" FontFamily="Segoe MDL2 Assets" Foreground="#0067C0" Margin="0,0,7,0" VerticalAlignment="Center"/><TextBlock Text="优先顺序" Foreground="{StaticResource TextSecondary}" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
+                                    <Border Style="{StaticResource BuildingChoiceGroup}" Width="232">
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                            <Button Grid.Column="0" Command="{Binding ShowBuildingACommand}"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource BuildingChoiceButton}"><Style.Triggers><DataTrigger Binding="{Binding IsBuildingASelected}" Value="True"><Setter Property="Background" Value="#E9F2FA"/><Setter Property="Foreground" Value="#005A9E"/></DataTrigger></Style.Triggers></Style></Button.Style><StackPanel><TextBlock Text="宿舍A栋" FontSize="15" FontWeight="SemiBold"/><TextBlock FontSize="11" Foreground="#666"><Run Text="双人间 · "/><Run Text="{Binding BuildingARoomCount, Mode=OneWay}"/><Run Text="间 · 已选 "/><Run Text="{Binding BuildingASelectedRoomCount, Mode=OneWay}"/></TextBlock></StackPanel></Button>
+                                            <ComboBox Grid.Column="1" Style="{StaticResource Win11PriorityComboBox}" ItemsSource="{Binding CampusBPriorityOptions}" SelectedItem="{Binding BuildingAPriority, Mode=TwoWay}" ItemTemplate="{StaticResource PriorityNumberTemplate}" ToolTip="宿舍A栋分配优先级" Margin="4,0,0,0"/>
+                                        </Grid>
+                                    </Border>
+                                    <Border Style="{StaticResource BuildingChoiceGroup}" Width="232">
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                            <Button Grid.Column="0" Command="{Binding ShowBuildingBCommand}"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource BuildingChoiceButton}"><Style.Triggers><DataTrigger Binding="{Binding IsBuildingBSelected}" Value="True"><Setter Property="Background" Value="#E9F2FA"/><Setter Property="Foreground" Value="#005A9E"/></DataTrigger></Style.Triggers></Style></Button.Style><StackPanel><TextBlock Text="宿舍B栋" FontSize="15" FontWeight="SemiBold"/><TextBlock FontSize="11" Foreground="#666"><Run Text="单人间 · "/><Run Text="{Binding BuildingBRoomCount, Mode=OneWay}"/><Run Text="间 · 已选 "/><Run Text="{Binding BuildingBSelectedRoomCount, Mode=OneWay}"/></TextBlock></StackPanel></Button>
+                                            <ComboBox Grid.Column="1" Style="{StaticResource Win11PriorityComboBox}" ItemsSource="{Binding CampusBPriorityOptions}" SelectedItem="{Binding BuildingBPriority, Mode=TwoWay}" ItemTemplate="{StaticResource PriorityNumberTemplate}" ToolTip="宿舍B栋分配优先级" Margin="4,0,0,0"/>
+                                        </Grid>
+                                    </Border>
+                                    <Border Style="{StaticResource BuildingChoiceGroup}" Width="232" Margin="0">
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                            <Button Grid.Column="0" Command="{Binding ShowBuildingCCommand}"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource BuildingChoiceButton}"><Style.Triggers><DataTrigger Binding="{Binding IsBuildingCSelected}" Value="True"><Setter Property="Background" Value="#E9F2FA"/><Setter Property="Foreground" Value="#005A9E"/></DataTrigger></Style.Triggers></Style></Button.Style><StackPanel><TextBlock Text="宿舍C栋" FontSize="15" FontWeight="SemiBold"/><TextBlock FontSize="11" Foreground="#666"><Run Text="双人间 · "/><Run Text="{Binding BuildingCRoomCount, Mode=OneWay}"/><Run Text="间 · 已选 "/><Run Text="{Binding BuildingCSelectedRoomCount, Mode=OneWay}"/></TextBlock></StackPanel></Button>
+                                            <ComboBox Grid.Column="1" Style="{StaticResource Win11PriorityComboBox}" ItemsSource="{Binding CampusBPriorityOptions}" SelectedItem="{Binding BuildingCPriority, Mode=TwoWay}" ItemTemplate="{StaticResource PriorityNumberTemplate}" ToolTip="宿舍C栋分配优先级" Margin="4,0,0,0"/>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                            <Grid Grid.Row="2" Margin="0,7,0,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBox Text="{Binding RoomPlanName, UpdateSourceTrigger=PropertyChanged}" Width="190" ToolTip="选房方案名称，默认可使用培训班名" Margin="0,0,8,0"/>
+                                    <Button Style="{StaticResource PrimaryButton}" Command="{Binding SaveRoomPlanCommand}" Content="保存方案"/>
+                                    <ComboBox Style="{StaticResource Win11ComboBox}" ItemsSource="{Binding RoomPlans}" SelectedItem="{Binding SelectedRoomPlan}" DisplayMemberPath="Name" Width="190" Margin="4,0,4,0" ToolTip="选择已保存的选房方案"/>
+                                    <Button Style="{StaticResource BaseButton}" Command="{Binding RestoreRoomPlanCommand}" Content="恢复方案"/>
+                                    <Button Style="{StaticResource DangerButton}" Command="{Binding DeleteRoomPlanCommand}" Content="删除方案"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button Style="{StaticResource BaseButton}" Command="{Binding ExportRoomBackupCommand}" Content="导出房间备份"/>
+                                    <Button Style="{StaticResource BaseButton}" Command="{Binding ImportRoomBackupCommand}" Content="导入并恢复" Margin="0"/>
+                                </StackPanel>
+                            </Grid>
+                            <Grid Grid.Row="3" Margin="0,7,0,7">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding SelectedBuildingName, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,18,0"/>
+                                    <TextBlock Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,18,0"><Run Text="显示 "/><Run Text="{Binding VisibleBuildingRoomCount, Mode=OneWay}" FontWeight="Bold"/><Run Text=" 间"/></TextBlock>
+                                    <Button Style="{StaticResource BaseButton}" Command="{Binding SelectAllBuildingRoomsCommand}" Content="全选本楼当前结果"/>
+                                    <Button Style="{StaticResource BaseButton}" Command="{Binding InvertBuildingSelectionCommand}" Content="反选"/>
+                                    <Button Style="{StaticResource BaseButton}" Command="{Binding ClearBuildingSelectionCommand}" Content="取消选择"/>
+                                    <Button Style="{StaticResource DangerButton}" Command="{Binding RemoveSelectedBuildingRoomsCommand}">
+                                        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE74D;" FontFamily="Segoe MDL2 Assets" Margin="0,0,7,0"/><TextBlock Text="剔除已选"/></StackPanel>
+                                    </Button>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button Style="{StaticResource BaseButton}" Command="{Binding ReloadBuildingRoomsCommand}" Content="重新载入"/>
+                                    <Button Style="{StaticResource BaseButton}" Command="{Binding AddBuildingRoomCommand}" Content="新增记录"/>
+                                    <Button Style="{StaticResource PrimaryButton}" Command="{Binding SaveBuildingRoomsCommand}" Content="保存更改" Margin="0"/>
+                                </StackPanel>
+                            </Grid>
+                            <Border Grid.Row="4" Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="10">
+                                <ScrollViewer x:Name="BuildingRoomMatrix"
+                                              VerticalScrollBarVisibility="Auto"
+                                              HorizontalScrollBarVisibility="Disabled"
+                                              PreviewMouseMove="BuildingRoomMatrix_PreviewMouseMove"
+                                              PreviewMouseLeftButtonUp="BuildingRoomMatrix_PreviewMouseLeftButtonUp"
+                                              MouseLeave="BuildingRoomMatrix_MouseLeave">
+                                    <ItemsControl ItemsSource="{Binding BuildingFloors, Mode=OneWay}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="0,0,0,8">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="98"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Button Background="#F7F9FB" BorderBrush="#D8D8D8" BorderThickness="1" Padding="6" Margin="0,0,8,5" Click="FloorSelectButton_Click">
+                                                        <Button.Template><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center"/></Border></ControlTemplate></Button.Template>
+                                                        <StackPanel VerticalAlignment="Center">
+                                                            <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Center"/>
+                                                            <TextBlock Foreground="{StaticResource TextSecondary}" FontSize="11" HorizontalAlignment="Center"><Run Text="已选 "/><Run Text="{Binding SelectedRoomCount, Mode=OneWay}"/><Run Text="/"/><Run Text="{Binding TotalRoomCount, Mode=OneWay}"/><Run Text=" 间"/></TextBlock>
+                                                            <TextBlock Foreground="#0067C0" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Center"><Run Text="可住 "/><Run Text="{Binding SelectedCapacity, Mode=OneWay}"/><Run Text=" 人"/></TextBlock>
+                                                        </StackPanel>
+                                                    </Button>
+                                                    <ItemsControl Grid.Column="1" ItemsSource="{Binding Rooms}" HorizontalAlignment="Stretch">
+                                                        <ItemsControl.ItemsPanel>
+                                                            <ItemsPanelTemplate>
+                                                                <WrapPanel Orientation="Horizontal"/>
+                                                            </ItemsPanelTemplate>
+                                                        </ItemsControl.ItemsPanel>
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <ToggleButton Style="{StaticResource RoomTileToggle}" IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewMouseLeftButtonDown="RoomTile_PreviewMouseLeftButtonDown" ToolTip="左键拖动选择；右键可锁定或解锁">
+                                                                    <ToggleButton.ContextMenu>
+                                                                        <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                                                                            <MenuItem Header="锁定房间" IsEnabled="{Binding IsUnlocked}" Click="LockRoomMenuItem_Click"/>
+                                                                            <MenuItem Header="解锁房间" IsEnabled="{Binding IsLocked}" Click="UnlockRoomMenuItem_Click"/>
+                                                                        </ContextMenu>
+                                                                    </ToggleButton.ContextMenu>
+                                                                    <Grid>
+                                                                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                                                        <TextBlock Text="{Binding RoomNumber}" FontWeight="SemiBold" FontSize="12" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                                                    <TextBlock Grid.Row="1" Foreground="{StaticResource TextSecondary}" FontSize="10" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"><Run Text="{Binding RoomType, Mode=OneWay}"/><Run Text="/"/><Run Text="{Binding Beds, Mode=OneWay}"/></TextBlock>
+                                                                        <TextBlock Text="&#xE72E;" FontFamily="Segoe MDL2 Assets" FontSize="10" Foreground="#666666" HorizontalAlignment="Right" VerticalAlignment="Top" Visibility="{Binding IsLocked, Converter={StaticResource BooleanToVisibility}}"/>
+                                                                    </Grid>
+                                                                </ToggleButton>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
+                    <TabItem Header="任务与设置">
+                        <Grid Margin="0,14,0,0">
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                            <Grid Margin="0,0,0,14">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="1*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="1*"/></Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="16">
+                                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="210"/></Grid.ColumnDefinitions>
+                                        <StackPanel><TextBlock Text="同名文件处理" FontSize="15" FontWeight="SemiBold"/><TextBlock Text="对签到表、座位牌和学员手册统一生效" Foreground="{StaticResource TextSecondary}" FontSize="11" Margin="0,4,0,0"/></StackPanel>
+                                        <ComboBox Grid.Column="1" Style="{StaticResource Win11ComboBox}" ItemsSource="{Binding OutputPolicyOptions}" SelectedItem="{Binding SelectedOutputPolicyOption}" DisplayMemberPath="DisplayName" ToolTip="自动编号保留旧文件；归档旧版保存到历史版本文件夹；覆盖执行安全替换"/>
+                                    </Grid>
+                                </Border>
+                                <Border Grid.Column="2" Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="16">
+                                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel><TextBlock Text="远程显示兼容" FontSize="15" FontWeight="SemiBold"/><TextBlock Text="{Binding RenderingModeText}" Foreground="{StaticResource TextSecondary}" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap"/></StackPanel>
+                                        <CheckBox Grid.Column="1" IsChecked="{Binding UseSoftwareRendering}" ToolTip="远程软件看不到画面时启用"/>
+                                    </Grid>
+                                </Border>
+                                <Border Grid.Column="4" Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="16">
+                                    <StackPanel><TextBlock Text="文件与日志" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,8"/><StackPanel Orientation="Horizontal"><Button Style="{StaticResource BaseButton}" Command="{Binding OpenOutputDirectoryCommand}" Content="成品目录"/><Button Style="{StaticResource BaseButton}" Command="{Binding OpenLogsCommand}" Content="日志目录"/><Button Style="{StaticResource BaseButton}" Command="{Binding RefreshHistoryCommand}" Content="刷新" Margin="0"/></StackPanel></StackPanel>
+                                </Border>
+                            </Grid>
+                            <Border Grid.Row="1" Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="14">
+                                <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                                    <Grid Margin="2,0,2,10"><TextBlock Text="全部任务历史" FontSize="16" FontWeight="SemiBold"/><TextBlock Text="签到表、座位牌和学员手册" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}"/></Grid>
+                                    <DataGrid Grid.Row="1" ItemsSource="{Binding History}" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeaderWidth="0">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="开始时间" Binding="{Binding StartTime, StringFormat=yyyy-MM-dd HH:mm:ss}" Width="150"/>
+                                            <DataGridTextColumn Header="类型" Binding="{Binding TaskTypeDisplay}" Width="90"/>
+                                            <DataGridTextColumn Header="状态" Binding="{Binding StatusDisplay}" Width="72"/>
+                                            <DataGridTextColumn Header="输入文件" Binding="{Binding InputFileDisplay}" Width="1.2*"/>
+                                            <DataGridTextColumn Header="成品文件" Binding="{Binding OutputFileDisplay}" Width="1.4*"/>
+                                            <DataGridTextColumn Header="错误" Binding="{Binding ErrorMessage}" Width="1*"/>
+                                            <DataGridTemplateColumn Header="操作" Width="66"><DataGridTemplateColumn.CellTemplate><DataTemplate><Button Style="{StaticResource BaseButton}" Command="{Binding DataContext.OpenHistoryOutputCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding}" ToolTip="在资源管理器中定位成品"><TextBlock Text="&#xE838;" FontFamily="Segoe MDL2 Assets"/></Button></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+                </TabControl>
+            </Grid>
+
+            <Border Grid.Row="2" Background="#FAFAFA" BorderBrush="#E2E2E2" BorderThickness="0,1,0,0" Padding="18,0">
+                <Grid><TextBlock Text="{Binding StatusText, Mode=OneWay}" VerticalAlignment="Center" Foreground="#4A4A4A" TextTrimming="CharacterEllipsis"/><TextBlock Text="离线模式" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="#777"/></Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

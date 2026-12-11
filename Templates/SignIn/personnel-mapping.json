@@ -1,0 +1,10 @@
+{
+  "NameHeaders": ["姓名", "名字", "Name"],
+  "GenderHeaders": ["性别", "Gender"],
+  "UnitHeaders": ["所属单位", "单位", "Organization"],
+  "PositionHeaders": ["职务", "岗位", "Position"],
+  "PhoneHeaders": ["联系电话", "电话", "手机", "Phone"],
+  "LeaderHeaders": ["是否领队", "领队"],
+  "RoomPreferenceHeaders": ["住宿方式", "房型", "房间类型", "住宿标准", "RoomPreference"],
+  "LeaderSuffix": "（领队）"
+}

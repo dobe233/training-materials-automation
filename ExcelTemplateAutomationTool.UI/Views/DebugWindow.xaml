@@ -1,0 +1,37 @@
+<Window x:Class="ExcelTemplateAutomationTool.UI.Views.DebugWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="鏂囦欢淇敼璋冭瘯" Width="1050" Height="680" MinWidth="820" MinHeight="520"
+        WindowStartupLocation="CenterOwner" Background="#F4F7FB" FontFamily="Consolas">
+    <Grid Margin="22">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <TextBlock Text="鏂囦欢淇敼璋冭瘯" FontFamily="Segoe UI" FontSize="24" FontWeight="Bold" Foreground="#172033"/>
+        <Grid Grid.Row="1" Margin="0,18,0,14">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <StackPanel Margin="0,0,30,0">
+                <TextBlock Text="鍐呯疆妯℃澘" FontFamily="Segoe UI" Foreground="#68758A"/>
+                <TextBlock Text="{Binding TemplateFilePath}" Foreground="#254064" Margin="0,4,0,0"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="浜哄憳鍚嶅崟" FontFamily="Segoe UI" Foreground="#68758A"/>
+                <TextBlock Text="{Binding PersonnelFilePath}" Foreground="#254064" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+        </Grid>
+        <TabControl Grid.Row="2">
+            <TabItem Header="瀛楁鍐欏叆">
+                <DataGrid ItemsSource="{Binding Fields}" AutoGenerateColumns="False" IsReadOnly="True" Margin="8">
+                    <DataGrid.Columns><DataGridTextColumn Header="字段" Binding="{Binding Name}" Width="180"/><DataGridTextColumn Header="类型" Binding="{Binding Type}" Width="100"/><DataGridTextColumn Header="值" Binding="{Binding Value}" Width="*"/></DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="鏄庣粏鏁版嵁">
+                <DataGrid ItemsSource="{Binding DebugTable.Data.DefaultView}" AutoGenerateColumns="True" IsReadOnly="True" Margin="8"/>
+            </TabItem>
+            <TabItem Header="鐢熸垚璁板綍">
+                <TextBox Text="{Binding LastOutputFile}" IsReadOnly="True" TextWrapping="Wrap" Margin="16" VerticalContentAlignment="Top" Padding="12"/>
+            </TabItem>
+        </TabControl>
+        <Border Grid.Row="3" Background="#172033" Padding="12" Margin="0,14,0,0">
+            <TextBlock Text="{Binding StatusText}" Foreground="White" FontFamily="Segoe UI" TextWrapping="Wrap"/>
+        </Border>
+    </Grid>
+</Window>

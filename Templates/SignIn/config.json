@@ -1,0 +1,77 @@
+{
+  "TemplateId": "signin001",
+  "Name": "签到表",
+  "Version": "1.0.0",
+  "File": "签到表.xlsx",
+  "Fields": [
+    {
+      "Name": "TrainingTitle",
+      "Type": "String",
+      "Target": "TrainingTitle",
+      "Required": true,
+      "WrapText": false
+    },
+    {
+      "Name": "TrainingDate",
+      "Type": "String",
+      "Target": "TrainingDate",
+      "Required": true
+    }
+  ],
+  "Tables": [
+    {
+      "Name": "SignInRows",
+      "Start": "SignInTableStart",
+      "TemplateRows": 70,
+      "Columns": [
+        {
+          "Name": "StudentNo",
+          "Target": "学号",
+          "Offset": 0,
+          "NonNumericFontName": "等线",
+          "NonNumericFontSize": 12
+        },
+        {
+          "Name": "Name",
+          "Target": "姓名",
+          "Offset": 1,
+          "Width": 9.14,
+          "FontName": "宋体",
+          "FontSize": 11
+        },
+        {
+          "Name": "Gender",
+          "Target": "性别",
+          "Offset": 2
+        },
+        {
+          "Name": "Position",
+          "Target": "职务",
+          "Offset": 3
+        },
+        {
+          "Name": "Phone",
+          "Target": "联系电话",
+          "Offset": 4
+        },
+        {
+          "Name": "RoomNo",
+          "Target": "房号",
+          "Offset": 5
+        },
+        {
+          "Name": "Signature",
+          "Target": "签名",
+          "Offset": 6
+        }
+      ]
+    }
+  ],
+  "WorksheetLayout": {
+    "WorksheetIndex": 1,
+    "PrintZoom": 100,
+    "ExportOnlyTargetWorksheet": true,
+    "KeepOnlyTargetWorksheet": true,
+    "LimitPrintAreaToData": true
+  }
+}

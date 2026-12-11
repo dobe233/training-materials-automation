@@ -1,0 +1,10 @@
+{
+  "TemplateId": "seat-card-001",
+  "Name": "培训班三角座位牌",
+  "Version": "1.0.0",
+  "File": "座位牌模板.docx",
+  "OutputSuffix": "座位牌",
+  "StaffMarker": "工作人员",
+  "PreserveNameWhitespace": true,
+  "SkipBlankRows": true
+}
