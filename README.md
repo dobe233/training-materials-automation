@@ -2,6 +2,8 @@
 
 Windows 桌面工具。使用 WPF、.NET Framework 4.8 和本机 Microsoft Office，支持名册和课表导入、签到表、学员手册、三角座位牌及可选的住宿分配。运行时业务文件留在本机。
 
+项目计划见 [路线图](ROADMAP.md)。
+
 ## 构建与运行
 
 安装 .NET SDK、.NET Framework 4.8 开发人员包及桌面版 Word、Excel。在项目根目录运行：
