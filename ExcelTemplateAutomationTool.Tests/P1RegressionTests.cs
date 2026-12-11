@@ -18,6 +18,42 @@ namespace ExcelTemplateAutomationTool.Tests
     {
         private static readonly XNamespace W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
 
+        public static void ManualTemplateImport_ResolvesMatchingLocalPackage()
+        {
+            var folder = Path.Combine(Path.GetTempPath(), "ETAT", "ManualImport", Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(folder);
+            try
+            {
+                var config = Path.Combine(folder, "config.json");
+                var word = Path.Combine(folder, "example.docx");
+                File.WriteAllText(word, string.Empty);
+                File.WriteAllText(config, @"{
+                    ""TemplateId"": ""example"", ""Version"": ""1"", ""File"": ""example.docx"",
+                    ""TemplatePassword"": ""fixture"", ""OutputPassword"": ""fixture"",
+                    ""Anchors"": {
+                        ""TrainingTitleText"": ""示例班名"", ""TrainingDateText"": ""示例日期"",
+                        ""CourseHeadings"": [""课程安排""], ""MealLocationTexts"": [""示例餐厅""],
+                        ""ResidentCadreHeadingTexts"": [""示例联系人""], ""ResidentCadreHeadingSuffix"": ""联系人""
+                    }
+                }");
+                var reader = new ManualTemplateConfigReader();
+                string resolvedConfig;
+                string resolvedWord;
+                reader.ReadPackage(word, out resolvedConfig, out resolvedWord);
+                Equal(config, resolvedConfig, "选 Word 文件应自动找到配套配置");
+                reader.ReadPackage(config, out resolvedConfig, out resolvedWord);
+                Equal(word, resolvedWord, "选配置应找到对应的 Word 文件");
+                Throws<InvalidDataException>(() => reader.ReadPackage(
+                    Path.Combine(folder, "other.docx"), out _, out _), "不一致");
+                File.Delete(word);
+                Throws<FileNotFoundException>(() => reader.ReadPackage(config, out _, out _), "不存在");
+            }
+            finally
+            {
+                Directory.Delete(folder, true);
+            }
+        }
+
         public static void SignInColumns_DetectsRoomBeforePhone()
         {
             var cells = new string[3, 7];

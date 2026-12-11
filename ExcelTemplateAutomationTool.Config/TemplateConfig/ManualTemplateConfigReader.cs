@@ -8,6 +8,28 @@ namespace ExcelTemplateAutomationTool.Config.TemplateConfig
 {
     public sealed class ManualTemplateConfigReader
     {
+        public ManualTemplateDefinition ReadPackage(string selectedPath, out string configPath, out string templatePath)
+        {
+            var selected = Path.GetFullPath(selectedPath);
+            var directory = Path.GetDirectoryName(selected);
+            var selectedConfig = string.Equals(Path.GetExtension(selected), ".json", StringComparison.OrdinalIgnoreCase);
+            configPath = selectedConfig ? selected : Path.Combine(directory, "config.json");
+            var definition = Read(configPath);
+            if (!string.Equals(Path.GetFileName(definition.File), definition.File, StringComparison.Ordinal))
+                throw new InvalidDataException("母版配置中的 File 必须是同一文件夹内的文件名。");
+
+            templatePath = Path.Combine(directory, definition.File);
+            var extension = Path.GetExtension(templatePath);
+            if (!string.Equals(extension, ".docx", StringComparison.OrdinalIgnoreCase) &&
+                !string.Equals(extension, ".doc", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException("手册母版须为 Word DOCX 或 DOC 文件。");
+            if (!selectedConfig && !string.Equals(selected, templatePath, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException("所选 Word 文件与同目录 config.json 指定的文件不一致。");
+            if (!File.Exists(templatePath))
+                throw new FileNotFoundException("手册母版配置指定的 Word 文件不存在。", templatePath);
+            return definition;
+        }
+
         public ManualTemplateDefinition Read(string path)
         {
             if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))

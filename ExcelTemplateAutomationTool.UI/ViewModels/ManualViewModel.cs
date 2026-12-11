@@ -71,7 +71,9 @@ namespace ExcelTemplateAutomationTool.UI.ViewModels
             CancelCommand = new RelayCommand(CancelGeneration, () => IsGenerating && CanCancel);
             SelectCampusATemplateCommand = new RelayCommand(() => SelectTemplateCampus("示例甲校区"), () => !IsBusy);
             SelectCampusBTemplateCommand = new RelayCommand(() => SelectTemplateCampus("示例乙校区"), () => !IsBusy);
+            BrowseTemplateCommand = new RelayCommand(BrowseTemplate, CanImport);
             LoadTemplate("示例乙校区");
+            RestoreImportedTemplate();
         }
 
         public ObservableCollection<ManualPersonViewModel> People { get; } = new ObservableCollection<ManualPersonViewModel>();
@@ -174,6 +176,64 @@ namespace ExcelTemplateAutomationTool.UI.ViewModels
         }
         public ICommand BrowseSignInCommand { get; }
         public ICommand BrowseCourseCommand { get; }
+        public ICommand BrowseTemplateCommand { get; }
+
+        private string ImportedTemplatePathFile => Path.Combine(_appPaths.DataDirectory, "manual-template-path.txt");
+
+        private void BrowseTemplate()
+        {
+            using (var dialog = new OpenFileDialog
+            {
+                Title = "导入往期手册母版或配套配置",
+                Filter = "手册母版或配置|*.docx;*.doc;*.json"
+            })
+            {
+                if (dialog.ShowDialog() != DialogResult.OK) return;
+                try
+                {
+                    LoadImportedTemplate(dialog.FileName, remember: true);
+                }
+                catch (Exception ex)
+                {
+                    StatusText = "母版未导入：" + FriendlyErrorFormatter.Format(ex.Message);
+                }
+            }
+        }
+
+        private void RestoreImportedTemplate()
+        {
+            if (!File.Exists(ImportedTemplatePathFile)) return;
+            try
+            {
+                LoadImportedTemplate(File.ReadAllText(ImportedTemplatePathFile).Trim(), remember: false);
+            }
+            catch (Exception ex)
+            {
+                StatusText = "上次导入的母版无法读取，请重新选择：" + FriendlyErrorFormatter.Format(ex.Message);
+            }
+        }
+
+        private void LoadImportedTemplate(string selectedPath, bool remember)
+        {
+            string configPath;
+            string templatePath;
+            var definition = new ManualTemplateConfigReader().ReadPackage(selectedPath, out configPath, out templatePath);
+            if (remember) File.WriteAllText(ImportedTemplatePathFile, configPath);
+
+            _manualTemplate = definition;
+            _selectedManualCampus = "本机导入";
+            ConfigPath = configPath;
+            TemplatePath = templatePath;
+            MealLocationOptions.Clear();
+            foreach (var location in definition.Anchors.MealLocationTexts)
+                MealLocationOptions.Add(location);
+            MealLocation = string.Empty;
+            MealLocationConfirmed = false;
+            ResidentCadreUnit = string.Empty;
+            ResidentCadreUnitConfirmed = false;
+            StatusText = "已导入手册母版。请导入签到表和课程表并确认当期信息。";
+            NotifyTemplateChanged();
+        }
         public ICommand ApplyClassGroupingCommand { get; }
         public ICommand GenerateCommand { get; }
         public ICommand CancelCommand { get; }
@@ -182,7 +242,7 @@ namespace ExcelTemplateAutomationTool.UI.ViewModels
 
         public void UseWorkflowCampus(string campus)
         {
-            if (IsBusy || string.IsNullOrWhiteSpace(campus)) return;
+            if (IsBusy || _selectedManualCampus == "本机导入" || string.IsNullOrWhiteSpace(campus)) return;
             SelectTemplateCampus(campus);
         }
 
@@ -194,6 +254,12 @@ namespace ExcelTemplateAutomationTool.UI.ViewModels
         private void SelectTemplateCampus(string campus)
         {
             if (IsBusy || string.Equals(_selectedManualCampus, campus, StringComparison.Ordinal)) return;
+            if (File.Exists(ImportedTemplatePathFile))
+            {
+                try { File.Delete(ImportedTemplatePathFile); }
+                catch (IOException ex) { AppLogger.Error("ManualTemplate", ex); }
+                catch (UnauthorizedAccessException ex) { AppLogger.Error("ManualTemplate", ex); }
+            }
             LoadTemplate(campus);
         }
 
@@ -207,9 +273,10 @@ namespace ExcelTemplateAutomationTool.UI.ViewModels
             ConfigPath = Path.Combine(directory, "config.json");
             try
             {
-                _manualTemplate = new ManualTemplateConfigReader().Read(ConfigPath);
-                TemplatePath = Path.Combine(directory, _manualTemplate.File);
-                if (!File.Exists(TemplatePath)) throw new FileNotFoundException("内置学员手册模板不存在。", TemplatePath);
+                string configPath;
+                string templatePath;
+                _manualTemplate = new ManualTemplateConfigReader().ReadPackage(ConfigPath, out configPath, out templatePath);
+                TemplatePath = templatePath;
                 StatusText = "已选择" + campus + "手册模板。请导入签到表和课程表。";
             }
             catch (Exception ex)
@@ -220,6 +287,11 @@ namespace ExcelTemplateAutomationTool.UI.ViewModels
                 StatusText = "学员手册模板配置加载失败：" + FriendlyErrorFormatter.Format(ex);
             }
 
+            NotifyTemplateChanged();
+        }
+
+        private void NotifyTemplateChanged()
+        {
             OnPropertyChanged(nameof(SelectedManualCampus));
             OnPropertyChanged(nameof(IsCampusATemplateSelected));
             OnPropertyChanged(nameof(IsCampusBTemplateSelected));
@@ -569,7 +641,7 @@ namespace ExcelTemplateAutomationTool.UI.ViewModels
             var classes = People.Where(item => !item.IsOrganizer).GroupBy(item => item.ClassName);
             if (classes.Any(group => group.Count(item => item.IsClassLeader) != 1)) return "每个班必须指定且只指定一名班长。";
             if (People.Any(item => item.IsOrganizer && string.IsNullOrWhiteSpace(item.OrganizerPosition))) return "承办人员职务缺失，请在名单预览中人工填写。";
-            if (!File.Exists(TemplatePath)) return "内置" + SelectedManualCampus + "手册模板不存在。";
+            if (!File.Exists(TemplatePath)) return "当前手册母版不存在，请重新导入或选择其他母版。";
             return null;
         }
 
@@ -605,6 +677,7 @@ namespace ExcelTemplateAutomationTool.UI.ViewModels
             (ApplyClassGroupingCommand as RelayCommand)?.RaiseCanExecuteChanged();
             (BrowseSignInCommand as RelayCommand)?.RaiseCanExecuteChanged();
             (BrowseCourseCommand as RelayCommand)?.RaiseCanExecuteChanged();
+            (BrowseTemplateCommand as RelayCommand)?.RaiseCanExecuteChanged();
             (CancelCommand as RelayCommand)?.RaiseCanExecuteChanged();
             (SelectCampusATemplateCommand as RelayCommand)?.RaiseCanExecuteChanged();
             (SelectCampusBTemplateCommand as RelayCommand)?.RaiseCanExecuteChanged();

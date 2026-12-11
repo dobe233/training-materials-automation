@@ -15,6 +15,11 @@ namespace ExcelTemplateAutomationTool.Core.Models
 
     public sealed class ManualPerson
     {
+        public const string StaffStudentNumber = "工作人员";
+
+        public static bool IsStaffStudentNumber(string value) =>
+            string.Equals(value?.Trim(), StaffStudentNumber, StringComparison.Ordinal);
+
         public string StudentNo { get; set; }
         public string Name { get; set; }
         public string Gender { get; set; }

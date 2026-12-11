@@ -349,6 +349,121 @@ namespace ExcelTemplateAutomationTool.Excel.ExcelInteropEngine
             }
         }
 
+        public void ApplyDailySignIn(
+            TableDefinition table,
+            IReadOnlyList<Dictionary<string, object>> rows,
+            IEnumerable<SignInDay> days,
+            System.Threading.CancellationToken cancellationToken)
+        {
+            EnsureWorkbookOpen();
+            if (rows.Count == 0) throw new InvalidDataException("多日签到需要至少一名人员。");
+            var schedule = days.OrderBy(day => day.Date).ToList();
+            var signatureOffset = table.Columns.Single(column => column.Name == "Signature").Offset;
+            if (table.Columns.Any(column => column.Offset > signatureOffset))
+                throw new InvalidDataException("多日签到要求签名列位于模板最后一列。");
+
+            object sheets = null;
+            object original = null;
+            object name = null;
+            object start = null;
+            try
+            {
+                dynamic book = _workbook;
+                sheets = book.Worksheets;
+                dynamic worksheets = sheets;
+                if ((int)worksheets.Count != 1)
+                    throw new InvalidDataException("多日签到需要单工作表模板。");
+
+                name = book.Names.Item(table.Start);
+                start = ((dynamic)name).RefersToRange;
+                original = ((dynamic)start).Worksheet;
+                var firstRow = (int)((dynamic)start).Row;
+                var firstColumn = (int)((dynamic)start).Column + signatureOffset;
+                dynamic source = original;
+
+                for (var index = 1; index < schedule.Count; index++)
+                {
+                    cancellationToken.ThrowIfCancellationRequested();
+                    object last = index == 1 ? original : (object)worksheets.Item(index);
+                    try { source.Copy(Type.Missing, last); }
+                    finally { if (index != 1) ReleaseComObject(last); }
+                }
+
+                for (var index = 0; index < schedule.Count; index++)
+                {
+                    cancellationToken.ThrowIfCancellationRequested();
+                    var sheet = index == 0 ? original : (object)worksheets.Item(index + 1);
+                    try { WriteDailySignatureColumns(sheet, schedule[index], rows, firstRow, firstColumn); }
+                    finally { if (index != 0) ReleaseComObject(sheet); }
+                }
+                source.Activate();
+                _exportOnlyTargetWorksheet = false;
+            }
+            finally
+            {
+                ReleaseComObject(original);
+                ReleaseComObject(start);
+                ReleaseComObject(name);
+                ReleaseComObject(sheets);
+            }
+        }
+
+        private static void WriteDailySignatureColumns(dynamic sheet, SignInDay day,
+            IReadOnlyList<Dictionary<string, object>> rows, int firstRow, int firstColumn)
+        {
+            var periods = day.GetPeriods().ToList();
+            var dateLabel = day.Date.ToString("M月d日", CultureInfo.InvariantCulture);
+            var headerRow = firstRow - 1;
+            var lastRow = firstRow + rows.Count - 1;
+            sheet.Name = day.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+
+            object original = null;
+            object pageSetup = null;
+            try
+            {
+                original = sheet.Range[sheet.Cells[headerRow, firstColumn], sheet.Cells[lastRow, firstColumn]];
+                for (var index = 0; index < periods.Count; index++)
+                {
+                    var column = firstColumn + index;
+                    object target = null;
+                    try
+                    {
+                        target = index == 0 ? original : (object)sheet.Range[sheet.Cells[headerRow, column], sheet.Cells[lastRow, column]];
+                        dynamic range = target;
+                        if (index != 0) ((dynamic)original).Copy(range);
+                        range.ColumnWidth = 17;
+                        var values = new object[rows.Count + 1, 1];
+                        values[0, 0] = dateLabel + " " + periods[index] + "签名";
+                        for (var row = 0; row < rows.Count; row++)
+                        {
+                            object number;
+                            if (rows[row].TryGetValue("StudentNo", out number) &&
+                                ManualPerson.IsStaffStudentNumber(Convert.ToString(number, CultureInfo.InvariantCulture)))
+                                values[row + 1, 0] = "免签";
+                        }
+                        range.Value2 = values;
+                        range.WrapText = true;
+                    }
+                    finally { if (index != 0) ReleaseComObject(target); }
+                }
+
+                ApplyPrintArea(sheet, lastRow, firstColumn + periods.Count - 1);
+                pageSetup = sheet.PageSetup;
+                dynamic print = pageSetup;
+                print.PaperSize = 9;
+                print.Orientation = 2;
+                print.Zoom = false;
+                print.FitToPagesWide = 1;
+                print.FitToPagesTall = false;
+                print.PrintTitleRows = "$1:$" + headerRow.ToString(CultureInfo.InvariantCulture);
+            }
+            finally
+            {
+                ReleaseComObject(pageSetup);
+                ReleaseComObject(original);
+            }
+        }
+
         public bool ExportPdf(string outputPath, bool overwrite)
         {
             EnsureWorkbookOpen();

@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using ExcelTemplateAutomationTool.Config.TemplateConfig;
 using ExcelTemplateAutomationTool.Core.Models;
 using ExcelTemplateAutomationTool.Excel.Services;
@@ -10,7 +11,7 @@ namespace ExcelTemplateAutomationTool.Tests
 {
     internal static class ManualSampleRegressionRunner
     {
-        public static int Run(string signInPath, string coursePath, string templateDirectory)
+        public static int Run(string signInPath, string coursePath, string templateSelection)
         {
             var outputDirectory = Path.Combine(Path.GetTempPath(), "ETAT", "ManualRegression", Guid.NewGuid().ToString("N"));
             var keepOutput = string.Equals(Environment.GetEnvironmentVariable("ETAT_KEEP_MANUAL_REGRESSION"), "1", StringComparison.Ordinal);
@@ -18,14 +19,16 @@ namespace ExcelTemplateAutomationTool.Tests
             {
                 signInPath = Path.GetFullPath(signInPath);
                 coursePath = Path.GetFullPath(coursePath);
-                templateDirectory = Path.GetFullPath(templateDirectory);
-                var template = new ManualTemplateConfigReader().Read(Path.Combine(templateDirectory, "config.json"));
+                if (Directory.Exists(templateSelection)) templateSelection = Path.Combine(templateSelection, "config.json");
+                string configPath;
+                string templatePath;
+                var template = new ManualTemplateConfigReader().ReadPackage(templateSelection, out configPath, out templatePath);
                 var signIn = new ComSignInWorkbookReader().Read(signInPath);
                 var schedule = new CourseScheduleReader(new ComCourseScheduleWorkbookReader()).Read(coursePath);
                 var request = new ManualGenerationRequest
                 {
                     TemplateDefinition = template,
-                    TemplatePath = Path.Combine(templateDirectory, template.File),
+                    TemplatePath = templatePath,
                     TemplatePassword = template.TemplatePassword,
                     OutputPassword = template.OutputPassword,
                     CourseFilePath = coursePath,
@@ -41,7 +44,8 @@ namespace ExcelTemplateAutomationTool.Tests
                     ResidentCadreUnit = "回归测试单位",
                     CourseSessions = schedule.Sessions,
                     CourseNotes = schedule.Notes,
-                    Students = signIn.People
+                    Students = signIn.People.Where(person => !ManualPerson.IsStaffStudentNumber(person.StudentNo)).ToList(),
+                    Organizers = signIn.People.Where(person => ManualPerson.IsStaffStudentNumber(person.StudentNo)).ToList()
                 };
 
                 var result = new ComWordEngine().Generate(request);

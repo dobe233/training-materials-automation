@@ -9,7 +9,7 @@ namespace ExcelTemplateAutomationTool.Tests
 {
     internal static class SignInSampleGenerator
     {
-        public static int Generate(string sourcePath, string templateDirectory, string outputDirectory, string outputName)
+        public static int Generate(string sourcePath, string templateDirectory, string outputDirectory, string outputName, bool daily = false)
         {
             try
             {
@@ -24,7 +24,12 @@ namespace ExcelTemplateAutomationTool.Tests
                     TemplateRootPath = templateDirectory,
                     OutputDirectory = outputDirectory,
                     OutputFileName = outputName,
-                    ExportPdf = true
+                    ExportPdf = true,
+                    SignInDays = daily ? new List<SignInDay>
+                    {
+                        new SignInDay { Date = source.StartDate.Value },
+                        new SignInDay { Date = source.EndDate.Value, Morning = false, Evening = true }
+                    } : null
                 };
                 request.FieldValues["TrainingTitle"] = source.TrainingTitle + "签到表";
                 request.FieldValues["TrainingDate"] = FormatDateRange(source.StartDate.Value, source.EndDate.Value);

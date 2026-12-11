@@ -411,6 +411,31 @@ namespace ExcelTemplateAutomationTool.UI.ViewModels
         public string AllocationSummaryText { get => _allocationSummaryText; private set => SetProperty(ref _allocationSummaryText, value); }
         public bool HasAllocationPreview { get => _hasAllocationPreview; private set => SetProperty(ref _hasAllocationPreview, value); }
         public bool ExportPdf { get => _exportPdf; set => SetProperty(ref _exportPdf, value); }
+        private bool _useDailySignIn;
+        public bool UseDailySignIn
+        {
+            get => _useDailySignIn;
+            set
+            {
+                if (SetProperty(ref _useDailySignIn, value) && value) RefreshSignInDays();
+            }
+        }
+
+        public ObservableCollection<SignInDay> SignInDays { get; } = new ObservableCollection<SignInDay>();
+
+        private void RefreshSignInDays()
+        {
+            var previous = SignInDays.ToDictionary(day => day.Date);
+            SignInDays.Clear();
+            var start = (_trainingStartDate ?? DateTime.Today).Date;
+            var end = (_trainingEndDate ?? start).Date;
+            for (var offset = 0; offset <= (end - start).Days; offset++)
+            {
+                var date = start.AddDays(offset);
+                SignInDay day;
+                SignInDays.Add(previous.TryGetValue(date, out day) ? day : new SignInDay { Date = date });
+            }
+        }
         public bool IsGenerating
         {
             get => _isGenerating;
@@ -769,6 +794,12 @@ namespace ExcelTemplateAutomationTool.UI.ViewModels
                     OutputDirectory = _appPaths.OutputDirectory,
                     OutputFileName = GetOutputFileBaseName(),
                     ExportPdf = ExportPdf,
+                    SignInDays = UseDailySignIn
+                        ? SignInDays.Where(day => day.GetPeriods().Any()).Select(day => new SignInDay
+                        {
+                            Date = day.Date, Morning = day.Morning, Afternoon = day.Afternoon, Evening = day.Evening
+                        }).ToList()
+                        : null,
                     OutputConflictPolicy = AppServices.Settings.OutputConflictPolicy,
                     CancellationToken = _generationCancellation.Token,
                     Progress = ReportGenerationProgress
@@ -903,7 +934,9 @@ namespace ExcelTemplateAutomationTool.UI.ViewModels
             }
             ClearAllocationPreview();
 
-            var students = studentRows.Select(item => new RoomAllocationStudent
+            var students = studentRows
+                .Where(item => !ManualPerson.IsStaffStudentNumber(Convert.ToString(item.Row["StudentNo"])))
+                .Select(item => new RoomAllocationStudent
             {
                 Key = item.Key,
                 Name = Convert.ToString(item.Row["Name"]),
@@ -1969,6 +2002,7 @@ namespace ExcelTemplateAutomationTool.UI.ViewModels
 
             SetFieldValue("TrainingDate", FormatTrainingDateRange(startDate, endDate));
             OnPropertyChanged(nameof(TrainingDateDisplay));
+            if (UseDailySignIn) RefreshSignInDays();
         }
 
         private static DateTime NormalizeTrainingDate(DateTime? value, DateTime minimum)
@@ -2178,8 +2212,11 @@ namespace ExcelTemplateAutomationTool.UI.ViewModels
                 var phoneColumn = PersonnelRecordMapper.FindColumn(headers, mapping.PhoneHeaders);
                 var leaderColumn = PersonnelRecordMapper.FindColumn(headers, mapping.LeaderHeaders);
                 var roomPreferenceColumn = PersonnelRecordMapper.FindColumn(headers, mapping.RoomPreferenceHeaders);
+                var numberColumn = PersonnelRecordMapper.FindColumn(headers, new[] { "学号", "序号" });
+                var roleColumn = PersonnelRecordMapper.FindColumn(headers, new[] { "人员类别", "人员身份", "身份" });
                 var result = new List<Dictionary<string, object>>();
                 var ignoredPositions = new List<string>();
+                var studentNumber = 0;
 
                 for (var row = headerRow + 1; row <= rowCount; row++)
                 {
@@ -2202,9 +2239,12 @@ namespace ExcelTemplateAutomationTool.UI.ViewModels
                         leader,
                         mapping);
 
+                    var isStaff = ManualPerson.IsStaffStudentNumber(CellText(values, row, numberColumn)) ||
+                        ManualPerson.IsStaffStudentNumber(CellText(values, row, roleColumn));
                     result.Add(new Dictionary<string, object>
                     {
-                        ["StudentNo"] = result.Count + 1,
+                        ["StudentNo"] = isStaff ? ManualPerson.StaffStudentNumber :
+                            (++studentNumber).ToString(CultureInfo.InvariantCulture),
                         ["Name"] = name,
                         ["Gender"] = CellText(values, row, genderColumn),
                         ["Position"] = positionDisplay,

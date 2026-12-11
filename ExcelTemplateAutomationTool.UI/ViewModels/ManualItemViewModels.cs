@@ -11,7 +11,13 @@ namespace ExcelTemplateAutomationTool.UI.ViewModels
         private bool _isOrganizer;
         private string _organizerPosition;
 
-        public ManualPersonViewModel(ManualPerson model) { Model = model; }
+        public ManualPersonViewModel(ManualPerson model)
+        {
+            Model = model;
+            _isOrganizer = model.IsOrganizer || ManualPerson.IsStaffStudentNumber(model.StudentNo);
+            Model.IsOrganizer = _isOrganizer;
+            _organizerPosition = model.OrganizerPosition;
+        }
         public ManualPerson Model { get; }
         public string StudentNo => Model.StudentNo;
         public string Name => Model.Name;

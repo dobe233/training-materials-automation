@@ -5,7 +5,6 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using ExcelTemplateAutomationTool.Core.IO;
-using ExcelTemplateAutomationTool.Core.Interfaces;
 using ExcelTemplateAutomationTool.Core.Models;
 using ExcelTemplateAutomationTool.Excel.ExcelInteropEngine;
 
@@ -23,6 +22,14 @@ namespace ExcelTemplateAutomationTool.Excel.Services
             try
             {
                 ValidateRequest(request);
+                if (request.SignInDays != null)
+                {
+                    if (request.SignInDays.Count == 0)
+                        throw new InvalidDataException("请至少勾选一个签到时段。");
+                    if (request.SignInDays.Any(day => day == null || !day.GetPeriods().Any()) ||
+                        request.SignInDays.Select(day => day.Date.Date).Distinct().Count() != request.SignInDays.Count)
+                        throw new InvalidDataException("签到日期须唯一，且每天至少有一个签到时段。");
+                }
                 GenerationControl.Checkpoint(request.CancellationToken, request.Progress, 3, "正在校验签到表输入");
 
                 var templatePath = Path.Combine(request.TemplateRootPath, request.Template.File);
@@ -41,7 +48,7 @@ namespace ExcelTemplateAutomationTool.Excel.Services
                 tempOutputFile = Path.Combine(tempDirectory, tempBaseName + extension);
                 tempPdfFile = Path.Combine(tempDirectory, tempBaseName + ".pdf");
 
-                using (IExcelEngine engine = new ComExcelEngine())
+                using (var engine = new ComExcelEngine())
                 {
                     GenerationControl.Checkpoint(request.CancellationToken, request.Progress, 12, "正在启动 Excel 或 WPS 表格");
                     engine.OpenTemplate(templatePath);
@@ -73,6 +80,13 @@ namespace ExcelTemplateAutomationTool.Excel.Services
 
                         var tableRows = rows.Select(row => (IDictionary<string, object>)row).ToList();
                         engine.WriteTable(table.Start, table.TemplateRows, tableRows, table.Columns);
+                    }
+
+                    if (request.SignInDays != null)
+                    {
+                        var signInTable = request.Template.Tables.Single(table => table.Name == "SignInRows");
+                        engine.ApplyDailySignIn(signInTable, request.TableValues[signInTable.Name],
+                            request.SignInDays, request.CancellationToken);
                     }
 
                     GenerationControl.Checkpoint(request.CancellationToken, request.Progress, 70, "正在保存签到表", false);

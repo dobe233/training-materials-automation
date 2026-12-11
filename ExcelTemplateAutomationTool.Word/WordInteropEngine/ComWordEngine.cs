@@ -345,6 +345,10 @@ namespace ExcelTemplateAutomationTool.Word.WordInteropEngine
                 tables = ((dynamic)_document).Tables;
                 newTable = ((dynamic)tables).Add(insertionRange, sessions.Count + 1, 4);
                 dynamic table = newTable;
+                // A table inserted next to a heading can inherit that paragraph style.
+                // Keep course cells at body level so they do not enter the native TOC.
+                table.Range.Style = -1; // wdStyleNormal
+                table.Range.ParagraphFormat.OutlineLevel = 10; // wdOutlineLevelBodyText
                 if (!string.IsNullOrWhiteSpace(styleName))
                 {
                     try { table.Style = styleName; } catch { }

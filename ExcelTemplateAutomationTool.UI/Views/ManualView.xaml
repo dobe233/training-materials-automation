@@ -81,6 +81,7 @@
                 <Button Command="{Binding SelectCampusBTemplateCommand}" Content="示例乙校区" Width="118" Height="36" Margin="4,0,0,0">
                     <Button.Style><Style TargetType="Button" BasedOn="{StaticResource BaseButton}"><Setter Property="Background" Value="White"/><Setter Property="Margin" Value="4,0,0,0"/><Style.Triggers><DataTrigger Binding="{Binding IsCampusBTemplateSelected}" Value="True"><Setter Property="Background" Value="#0067C0"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="#0067C0"/></DataTrigger></Style.Triggers></Style></Button.Style>
                 </Button>
+                <Button Style="{StaticResource BaseButton}" Command="{Binding BrowseTemplateCommand}" Content="导入往期母版" Margin="8,0,0,0"/>
             </StackPanel>
             <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
                 <TextBlock VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}"><Run Text="当前模板："/><Run Text="{Binding ManualTemplateName, Mode=OneWay}" FontWeight="SemiBold"/><Run Text="  v"/><Run Text="{Binding ManualTemplateVersion, Mode=OneWay}"/></TextBlock>

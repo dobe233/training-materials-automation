@@ -519,6 +519,34 @@
                                                 </DataGrid>
                                             </StackPanel>
                                         </Expander>
+                                        <CheckBox Content="按日期和时段签到" IsChecked="{Binding UseDailySignIn}" Margin="0,0,0,8"/>
+                                        <StackPanel Margin="0,0,0,12">
+                                            <StackPanel.Style>
+                                                <Style TargetType="StackPanel">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding UseDailySignIn}" Value="True">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </StackPanel.Style>
+                                            <TextBlock Text="勾选需要签到的时段。当天全部取消时，不生成当天签到页。" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                                            <ScrollViewer MaxHeight="160" VerticalScrollBarVisibility="Auto">
+                                                <ItemsControl ItemsSource="{Binding SignInDays}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <StackPanel Orientation="Horizontal" Margin="0,3">
+                                                                <TextBlock Width="75" Text="{Binding Date, StringFormat=MM-dd}"/>
+                                                                <CheckBox Content="上午" IsChecked="{Binding Morning}" Margin="0,0,12,0"/>
+                                                                <CheckBox Content="下午" IsChecked="{Binding Afternoon}" Margin="0,0,12,0"/>
+                                                                <CheckBox Content="晚上" IsChecked="{Binding Evening}"/>
+                                                            </StackPanel>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </ScrollViewer>
+                                        </StackPanel>
                                         <CheckBox Content="同时生成 PDF" IsChecked="{Binding ExportPdf}" Margin="0,0,0,18"/>
                                         <Button Style="{StaticResource PrimaryButton}" Height="44" Command="{Binding GenerateCommand}" Margin="0">
                                             <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE74E;" FontFamily="Segoe MDL2 Assets" FontSize="15" Margin="0,0,9,0"/><TextBlock Text="生成签到表" FontSize="14"/></StackPanel>

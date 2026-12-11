@@ -15,6 +15,8 @@ namespace ExcelTemplateAutomationTool.Core.Models
         public string OutputFileName { get; set; }
 
         public bool ExportPdf { get; set; }
+        public IList<SignInDay> SignInDays { get; set; }
+
 
         public OutputConflictPolicy OutputConflictPolicy { get; set; } = OutputConflictPolicy.AutoNumber;
 

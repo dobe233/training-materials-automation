@@ -40,6 +40,7 @@ namespace ExcelTemplateAutomationTool.Tests
             Test("SeatCardPreflight_AcceptsCurrentTemplate", P1RegressionTests.SeatCardPreflight_AcceptsCurrentTemplate),
             Test("SeatCardPreflight_RejectsMalformedTemplate", P1RegressionTests.SeatCardPreflight_RejectsMalformedTemplate),
             Test("SignInPreflight_LoadsVisualLayoutRules", P1RegressionTests.SignInPreflight_LoadsVisualLayoutRules),
+            Test("ManualTemplateImport_ResolvesMatchingLocalPackage", P1RegressionTests.ManualTemplateImport_ResolvesMatchingLocalPackage),
             Test("OutputVersion_AutoNumbersAcrossExtensions", P2RegressionTests.OutputVersion_AutoNumbersAcrossExtensions),
             Test("OutputVersion_ArchivesExistingFiles", P2RegressionTests.OutputVersion_ArchivesExistingFiles),
             Test("AppSettings_RoundTrips", P2RegressionTests.AppSettings_RoundTrips),
@@ -70,6 +71,10 @@ namespace ExcelTemplateAutomationTool.Tests
             if (args.Length == 5 && string.Equals(args[0], "--generate-signin-sample", StringComparison.OrdinalIgnoreCase))
             {
                 return SignInSampleGenerator.Generate(args[1], args[2], args[3], args[4]);
+            }
+            if (args.Length == 5 && string.Equals(args[0], "--generate-daily-signin-sample", StringComparison.OrdinalIgnoreCase))
+            {
+                return SignInSampleGenerator.Generate(args[1], args[2], args[3], args[4], daily: true);
             }
             if (args.Length == 4 && string.Equals(args[0], "--manual-regression", StringComparison.OrdinalIgnoreCase))
             {
