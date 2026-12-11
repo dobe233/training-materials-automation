@@ -35,7 +35,7 @@
           "Name": "Name",
           "Target": "姓名",
           "Offset": 1,
-          "Width": 9.14,
+          "Width": 16,
           "FontName": "宋体",
           "FontSize": 11
         },
@@ -69,7 +69,7 @@
   ],
   "WorksheetLayout": {
     "WorksheetIndex": 1,
-    "PrintZoom": 100,
+    "FitToOnePageWide": true,
     "ExportOnlyTargetWorksheet": true,
     "KeepOnlyTargetWorksheet": true,
     "LimitPrintAreaToData": true

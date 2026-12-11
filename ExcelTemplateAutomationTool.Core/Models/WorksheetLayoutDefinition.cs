@@ -12,6 +12,9 @@ namespace ExcelTemplateAutomationTool.Core.Models
         public int PrintZoom { get; set; }
 
         [DataMember]
+        public bool FitToOnePageWide { get; set; }
+
+        [DataMember]
         public bool ExportOnlyTargetWorksheet { get; set; }
 
         [DataMember]

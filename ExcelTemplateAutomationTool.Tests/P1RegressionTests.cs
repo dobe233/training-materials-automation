@@ -246,10 +246,12 @@ namespace ExcelTemplateAutomationTool.Tests
                 "签到表目标工作表配置错误");
             True(definition.WorksheetLayout.ExportOnlyTargetWorksheet && definition.WorksheetLayout.LimitPrintAreaToData,
                 "签到表 PDF 必须仅导出实际数据区域");
+            True(definition.WorksheetLayout.FitToOnePageWide && definition.WorksheetLayout.PrintZoom == 0,
+                "签到表必须按一页宽度打印，并允许按行分页");
             True(definition.WorksheetLayout.KeepOnlyTargetWorksheet,
                 "签到表成品必须只保留目标工作表");
             var nameColumn = definition.Tables.Single().Columns.Single(column => column.Name == "Name");
-            Equal(9.14, nameColumn.Width, "签到表姓名列宽配置错误");
+            Equal(16d, nameColumn.Width, "签到表姓名列宽配置错误");
             Equal("宋体", nameColumn.FontName, "签到表姓名字体配置错误");
             Equal(11d, nameColumn.FontSize, "签到表姓名字号配置错误");
             var studentNoColumn = definition.Tables.Single().Columns.Single(column => column.Name == "StudentNo");

@@ -128,7 +128,14 @@ namespace ExcelTemplateAutomationTool.Excel.ExcelInteropEngine
                 }
 
                 worksheet = ((dynamic)worksheets).Item(_exportWorksheetIndex);
-                if (layout != null && layout.PrintZoom > 0)
+                if (layout?.FitToOnePageWide == true)
+                {
+                    pageSetup = ((dynamic)worksheet).PageSetup;
+                    ((dynamic)pageSetup).Zoom = false;
+                    ((dynamic)pageSetup).FitToPagesWide = 1;
+                    ((dynamic)pageSetup).FitToPagesTall = false;
+                }
+                else if (layout != null && layout.PrintZoom > 0)
                 {
                     pageSetup = ((dynamic)worksheet).PageSetup;
                     ((dynamic)pageSetup).Zoom = layout.PrintZoom;
