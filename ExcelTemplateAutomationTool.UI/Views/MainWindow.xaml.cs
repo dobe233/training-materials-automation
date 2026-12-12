@@ -1,4 +1,6 @@
+using System;
 using System.Windows;
+using System.Windows.Data;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
@@ -18,6 +20,29 @@ namespace ExcelTemplateAutomationTool.UI.Views
         {
             InitializeComponent();
             DataContext = new MainViewModel();
+        }
+
+        // This view has its own CollectionViewSource. Never filter the manual's actual sessions.
+        private void FilterCourse(object sender, FilterEventArgs e)
+        {
+            var query = CourseQuery?.Text.Trim();
+            if (string.IsNullOrEmpty(query)) return;
+            var row = e.Item as CourseSessionViewModel;
+            if (row == null) return;
+            string line = string.Join(" ", row.DateText, row.PeriodText, row.CourseName, row.TeachingUnit);
+            e.Accepted = line.IndexOf(query, StringComparison.CurrentCultureIgnoreCase) >= 0;
+        }
+
+        private void CourseQuery_Changed(object sender, TextChangedEventArgs e)
+        {
+            (CourseRows?.ItemsSource as System.ComponentModel.ICollectionView)?.Refresh();
+        }
+
+        private void OpenMaterial_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button button && int.TryParse(button.Tag as string, out int index)
+                && index >= 1 && index <= 3)
+                Workspace.SelectedIndex = index;
         }
 
         private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)

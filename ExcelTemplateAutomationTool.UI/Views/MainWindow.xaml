@@ -10,474 +10,605 @@
         <shell:WindowChrome CaptionHeight="48" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="8"/>
     </shell:WindowChrome.WindowChrome>
     <Window.Resources>
-        <SolidColorBrush x:Key="TextPrimary" Color="#1B1B1B"/>
-        <SolidColorBrush x:Key="TextSecondary" Color="#616161"/>
-        <SolidColorBrush x:Key="Accent" Color="#0067C0"/>
-        <SolidColorBrush x:Key="Surface" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="Stroke" Color="#E5E5E5"/>
-        <BooleanToVisibilityConverter x:Key="BooleanToVisibility"/>
-        <DataTemplate x:Key="PriorityNumberTemplate">
-            <StackPanel Orientation="Horizontal"><TextBlock Text="第"/><TextBlock Text="{Binding}"/></StackPanel>
-        </DataTemplate>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="WorkspaceButtons.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <SolidColorBrush x:Key="TextPrimary" Color="#212F46"/>
+            <SolidColorBrush x:Key="TextSecondary" Color="#61728D"/>
+            <SolidColorBrush x:Key="Accent" Color="#285FE5"/>
+            <SolidColorBrush x:Key="Surface" Color="#FFFFFF"/>
+            <SolidColorBrush x:Key="Stroke" Color="#E1E7F0"/>
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibility"/>
+            <DataTemplate x:Key="PriorityNumberTemplate">
+                <StackPanel Orientation="Horizontal"><TextBlock Text="第"/><TextBlock Text="{Binding}"/></StackPanel>
+            </DataTemplate>
 
-        <Style x:Key="BaseButton" TargetType="Button">
-            <Setter Property="Height" Value="36"/><Setter Property="Padding" Value="14,0"/>
-            <Setter Property="Margin" Value="0,0,8,0"/><Setter Property="Background" Value="#FFFFFF"/>
-            <Setter Property="Foreground" Value="#1B1B1B"/><Setter Property="BorderBrush" Value="#D2D2D2"/>
-            <Setter Property="BorderThickness" Value="1"/><Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ButtonBorder" Property="Opacity" Value="0.88"/></Trigger>
-                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="ButtonBorder" Property="Opacity" Value="0.72"/></Trigger>
-                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="ButtonBorder" Property="Opacity" Value="0.42"/></Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
-            <Setter Property="Background" Value="#0067C0"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="#0067C0"/>
-            <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#005A9E"/></Trigger></Style.Triggers>
-        </Style>
-        <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
-            <Setter Property="Foreground" Value="#C42B1C"/><Setter Property="BorderBrush" Value="#E7B6B1"/><Setter Property="Background" Value="#FFF9F8"/>
-        </Style>
-        <Style x:Key="Win11ComboBoxItem" TargetType="ComboBoxItem">
-            <Setter Property="MinHeight" Value="32"/>
-            <Setter Property="Padding" Value="8,5"/>
-            <Setter Property="Margin" Value="4,2"/>
-            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="ComboBoxItem">
-                        <Border x:Name="ItemSurface" Background="Transparent" CornerRadius="5" Padding="{TemplateBinding Padding}">
+
+            <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+                <Setter Property="Foreground" Value="#C42B1C"/><Setter Property="BorderBrush" Value="#E7B6B1"/><Setter Property="Background" Value="#FFF9F8"/>
+            </Style>
+            <Style x:Key="Win11ComboBoxItem" TargetType="ComboBoxItem">
+                <Setter Property="MinHeight" Value="32"/>
+                <Setter Property="Padding" Value="8,5"/>
+                <Setter Property="Margin" Value="4,2"/>
+                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ComboBoxItem">
+                            <Border x:Name="ItemSurface" Background="Transparent" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                                <Grid>
+                                    <Border x:Name="SelectionIndicator" Width="3" Height="16" CornerRadius="2" Background="{StaticResource Accent}" HorizontalAlignment="Left" Visibility="Collapsed"/>
+                                    <ContentPresenter Margin="9,0,3,0" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="ItemSurface" Property="Background" Value="#F0F0F0"/></Trigger>
+                                <Trigger Property="IsSelected" Value="True"><Setter TargetName="ItemSurface" Property="Background" Value="#E9F2FA"/><Setter TargetName="SelectionIndicator" Property="Visibility" Value="Visible"/></Trigger>
+                                <Trigger Property="IsEnabled" Value="False"><Setter TargetName="ItemSurface" Property="Opacity" Value="0.45"/></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="Win11ComboBox" TargetType="ComboBox">
+                <Setter Property="Height" Value="34"/>
+                <Setter Property="Padding" Value="10,0,32,0"/>
+                <Setter Property="Background" Value="#FFFFFF"/>
+                <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+                <Setter Property="BorderBrush" Value="#C8C8C8"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="ItemContainerStyle" Value="{StaticResource Win11ComboBoxItem}"/>
+                <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="ScrollViewer.CanContentScroll" Value="True"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ComboBox">
                             <Grid>
-                                <Border x:Name="SelectionIndicator" Width="3" Height="16" CornerRadius="2" Background="{StaticResource Accent}" HorizontalAlignment="Left" Visibility="Collapsed"/>
-                                <ContentPresenter Margin="9,0,3,0" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+                                <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                                    <Grid>
+                                        <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                                        <TextBlock x:Name="Chevron" Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="10" Foreground="#5D5D5D" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,11,0" IsHitTestVisible="False"/>
+                                        <ToggleButton Background="Transparent" BorderThickness="0" Focusable="False" IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                                            <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"/></ControlTemplate></ToggleButton.Template>
+                                        </ToggleButton>
+                                    </Grid>
+                                </Border>
+                                <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+                                    <Border MinWidth="{TemplateBinding ActualWidth}" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" CornerRadius="7" Margin="0,4,0,8" Padding="0,3">
+                                        <Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="3" Direction="270" Opacity="0.18"/></Border.Effect>
+                                        <ScrollViewer MaxHeight="240" CanContentScroll="True" VerticalScrollBarVisibility="Auto"><ItemsPresenter/></ScrollViewer>
+                                    </Border>
+                                </Popup>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="#8A8A8A"/><Setter TargetName="Chrome" Property="Background" Value="#FCFCFC"/></Trigger>
+                                <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource Accent}"/><Setter TargetName="Chrome" Property="BorderThickness" Value="1,1,1,2"/></Trigger>
+                                <Trigger Property="IsDropDownOpen" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource Accent}"/><Setter TargetName="Chrome" Property="BorderThickness" Value="1,1,1,2"/><Setter TargetName="Chevron" Property="Text" Value="&#xE70E;"/></Trigger>
+                                <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Chrome" Property="Opacity" Value="0.45"/></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="Win11PriorityComboBox" TargetType="ComboBox" BasedOn="{StaticResource Win11ComboBox}">
+                <Setter Property="Width" Value="64"/>
+                <Setter Property="Height" Value="36"/>
+                <Setter Property="Padding" Value="9,0,26,0"/>
+                <Setter Property="Background" Value="#F9FBFE"/>
+                <Setter Property="FontWeight" Value="Normal"/>
+            </Style>
+            <Style x:Key="Win11SegmentButton" TargetType="Button">
+                <Setter Property="Height" Value="36"/>
+                <Setter Property="Padding" Value="10,0"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="SegmentSurface" Background="{TemplateBinding Background}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="SegmentSurface" Property="Background" Value="#EAEAEA"/></Trigger>
+                                <Trigger Property="IsPressed" Value="True"><Setter TargetName="SegmentSurface" Property="Background" Value="#DFDFDF"/></Trigger>
+                                <Trigger Property="IsEnabled" Value="False"><Setter TargetName="SegmentSurface" Property="Opacity" Value="0.42"/></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="BuildingChoiceGroup" TargetType="Border">
+                <Setter Property="Height" Value="60"/>
+                <Setter Property="Background" Value="#FBFBFB"/>
+                <Setter Property="BorderBrush" Value="#E0E0E0"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="CornerRadius" Value="7"/>
+                <Setter Property="Padding" Value="3"/>
+                <Setter Property="Margin" Value="0,0,8,0"/>
+            </Style>
+            <Style x:Key="BuildingChoiceButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+                <Setter Property="Height" Value="52"/>
+                <Setter Property="Margin" Value="0"/>
+                <Setter Property="Padding" Value="10,0"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="0"/>
+            </Style>
+            <Style x:Key="MaterialStatus" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="#62728B"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Style.Triggers><DataTrigger Binding="{Binding Text, RelativeSource={RelativeSource Self}}" Value="已生成"><Setter Property="Foreground" Value="#196342"/><Setter Property="FontWeight" Value="Normal"/></DataTrigger></Style.Triggers>
+            </Style>
+            <Style x:Key="TitleButton" TargetType="Button">
+                <Setter Property="Foreground" Value="#50617B"/>
+                <Setter Property="Width" Value="46"/><Setter Property="Height" Value="48"/><Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="0"/><Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="10"/>
+                <Setter Property="shell:WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+                <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="B" Background="{TemplateBinding Background}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="#ECF1FA"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.7"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+            </Style>
+            <Style x:Key="CloseButton" TargetType="Button" BasedOn="{StaticResource TitleButton}">
+                <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#C42B1C"/><Setter Property="Foreground" Value="White"/></Trigger></Style.Triggers>
+            </Style>
+            <Style TargetType="TextBox">
+                <Setter Property="Height" Value="38"/><Setter Property="Padding" Value="11,0"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#C8C8C8"/><Setter Property="BorderThickness" Value="1"/>
+            </Style>
+            <Style TargetType="DataGrid">
+                <Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#E1E7F0"/><Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="GridLinesVisibility" Value="Horizontal"/><Setter Property="HorizontalGridLinesBrush" Value="#EEEEEE"/>
+                <Setter Property="VerticalGridLinesBrush" Value="Transparent"/><Setter Property="HeadersVisibility" Value="Column"/>
+                <Setter Property="RowHeaderWidth" Value="0"/><Setter Property="RowHeight" Value="38"/><Setter Property="ColumnHeaderHeight" Value="38"/>
+                <Setter Property="AlternatingRowBackground" Value="#F9FBFE"/><Setter Property="SelectionMode" Value="Extended"/>
+            </Style>
+            <Style TargetType="DataGridColumnHeader">
+                <Setter Property="Background" Value="#F4F7FC"/><Setter Property="Foreground" Value="#525252"/><Setter Property="FontWeight" Value="Normal"/>
+                <Setter Property="BorderBrush" Value="#E1E7F0"/><Setter Property="BorderThickness" Value="0,0,0,1"/><Setter Property="Padding" Value="10,0"/>
+            </Style>
+            <Style TargetType="DataGridCell"><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="10,0"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
+            <Style x:Key="WorkspaceRail" TargetType="TabControl">
+                <Setter Property="TabStripPlacement" Value="Left"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TabControl">
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="176"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <Border Background="#F4F6FB" BorderBrush="#E4E8EF" BorderThickness="0,0,1,0" Padding="12,0">
+                                    <StackPanel>
+                                        <TextBlock Text="班务工作" Foreground="#737E92" Margin="14,30,0,12"/>
+                                        <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                                    </StackPanel>
+                                </Border>
+                                <ContentPresenter x:Name="PART_SelectedContentHost" Grid.Column="1" ContentSource="SelectedContent" Margin="22,0,22,14"/>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style TargetType="TabItem">
+                <Setter Property="Foreground" Value="#222F43"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="Margin" Value="0,2"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TabItem">
+                            <Border x:Name="Nav" Cursor="Hand" TextElement.Foreground="#374357" Background="Transparent" Height="44" Padding="14,0" CornerRadius="7">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Path Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                                          Stroke="{Binding (TextElement.Foreground), ElementName=Nav}" StrokeThickness="1.65" StrokeLineJoin="Round"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="20" Height="20"/>
+                                    <ContentPresenter ContentSource="Header" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Nav" Property="Background" Value="#E9EDF5"/></Trigger>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter TargetName="Nav" Property="Background" Value="#DFE9FF"/>
+                                    <Setter TargetName="Nav" Property="TextElement.Foreground" Value="#174FCE"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="Section" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="17"/>
+                <Setter Property="Foreground" Value="#19283E"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+            <Style x:Key="ImportStatus" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="#107658"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Style.Triggers>
+                    <Trigger Property="Text" Value="待导入"><Setter Property="Foreground" Value="#7B8496"/></Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="CourseSlot" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="#455A72"/>
+                <Setter Property="FontSize" Value="13"/>
+                <Style.Triggers>
+                    <Trigger Property="Text" Value="上午"><Setter Property="Foreground" Value="#1857CB"/></Trigger>
+                    <Trigger Property="Text" Value="下午"><Setter Property="Foreground" Value="#A04F14"/></Trigger>
+                    <Trigger Property="Text" Value="晚上"><Setter Property="Foreground" Value="#7140B5"/></Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="MaterialLink" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Surface" Background="Transparent" CornerRadius="6">
+                                <ContentPresenter VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#F1F5FC"/></Trigger>
+                                <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Background" Value="#E7EFFF"/></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="RoomTileToggle" TargetType="ToggleButton">
+                <Setter Property="Width" Value="58"/>
+                <Setter Property="Height" Value="42"/>
+                <Setter Property="Margin" Value="0,0,5,5"/>
+                <Setter Property="Padding" Value="5,3"/>
+                <Setter Property="Background" Value="#FFFFFF"/>
+                <Setter Property="BorderBrush" Value="#D8D8D8"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ToggleButton">
+                            <Border x:Name="Tile" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tile" Property="BorderBrush" Value="#285FE5"/><Setter TargetName="Tile" Property="Background" Value="#F5FAFF"/></Trigger>
+                                <Trigger Property="IsChecked" Value="True"><Setter TargetName="Tile" Property="Background" Value="#E9F2FA"/><Setter TargetName="Tile" Property="BorderBrush" Value="#285FE5"/></Trigger>
+                                <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Tile" Property="Opacity" Value="0.45"/></Trigger>
+                                <DataTrigger Binding="{Binding IsLocked}" Value="True"><Setter TargetName="Tile" Property="Background" Value="#E1E7F0"/><Setter TargetName="Tile" Property="BorderBrush" Value="#B8B8B8"/><Setter Property="Foreground" Value="#777777"/><Setter Property="Cursor" Value="Arrow"/></DataTrigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="Win11CalendarDayButton" TargetType="CalendarDayButton">
+                <Setter Property="Width" Value="34"/>
+                <Setter Property="Height" Value="32"/>
+                <Setter Property="Margin" Value="1"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="Foreground" Value="#202020"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="CalendarDayButton">
+                            <Border x:Name="DayBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="16">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="DayBorder" Property="Background" Value="#EDEDED"/></Trigger>
+                                <Trigger Property="IsToday" Value="True"><Setter TargetName="DayBorder" Property="BorderBrush" Value="#285FE5"/></Trigger>
+                                <Trigger Property="IsSelected" Value="True"><Setter TargetName="DayBorder" Property="Background" Value="#285FE5"/><Setter TargetName="DayBorder" Property="BorderBrush" Value="#285FE5"/><Setter Property="Foreground" Value="White"/></Trigger>
+                                <Trigger Property="IsInactive" Value="True"><Setter Property="Foreground" Value="#999999"/></Trigger>
+                                <Trigger Property="IsBlackedOut" Value="True"><Setter Property="Opacity" Value="0.28"/><Setter Property="IsHitTestVisible" Value="False"/></Trigger>
+                                <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.28"/></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="Win11CalendarButton" TargetType="CalendarButton">
+                <Setter Property="Width" Value="72"/>
+                <Setter Property="Height" Value="50"/>
+                <Setter Property="Margin" Value="2"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="CalendarButton">
+                            <Border x:Name="MonthBorder" Background="{TemplateBinding Background}" CornerRadius="6">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="MonthBorder" Property="Background" Value="#EDEDED"/></Trigger>
+                                <Trigger Property="IsInactive" Value="True"><Setter Property="Opacity" Value="0.35"/></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="Win11Calendar" TargetType="Calendar">
+                <Setter Property="Background" Value="White"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="FontFamily" Value="Microsoft YaHei UI"/>
+                <Setter Property="CalendarDayButtonStyle" Value="{StaticResource Win11CalendarDayButton}"/>
+                <Setter Property="CalendarButtonStyle" Value="{StaticResource Win11CalendarButton}"/>
+            </Style>
+            <Style x:Key="Win11DatePicker" TargetType="DatePicker">
+                <Setter Property="Height" Value="38"/>
+                <Setter Property="Background" Value="White"/>
+                <Setter Property="Foreground" Value="#202020"/>
+                <Setter Property="BorderBrush" Value="#C8C8C8"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="SelectedDateFormat" Value="Short"/>
+                <Setter Property="CalendarStyle" Value="{StaticResource Win11Calendar}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="DatePicker">
+                            <Grid>
+                                <Border x:Name="PickerBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="34"/></Grid.ColumnDefinitions>
+                                        <DatePickerTextBox x:Name="PART_TextBox" Background="Transparent" BorderThickness="0" Padding="9,0,2,0" VerticalContentAlignment="Center"/>
+                                        <Button x:Name="PART_Button" Grid.Column="1" Background="Transparent" BorderThickness="0" Focusable="False" Cursor="Hand" ToolTip="选择日期">
+                                            <TextBlock Text="&#xE787;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="#606060" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Button>
+                                    </Grid>
+                                </Border>
+                                <Popup x:Name="PART_Popup" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_TextBox}" AllowsTransparency="True" StaysOpen="False" IsOpen="{TemplateBinding IsDropDownOpen}">
+                                    <Border Background="White" BorderBrush="#D5DCE7" BorderThickness="1" CornerRadius="8" Padding="8" Margin="0,4,0,0">
+                                        <Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="4" Opacity="0.18"/></Border.Effect>
+                                        <Calendar x:Name="PART_Calendar" Style="{StaticResource Win11Calendar}"/>
+                                    </Border>
+                                </Popup>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="PickerBorder" Property="BorderBrush" Value="#285FE5"/><Setter TargetName="PickerBorder" Property="BorderThickness" Value="1,1,1,2"/></Trigger>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="PickerBorder" Property="BorderBrush" Value="#8A8A8A"/></Trigger>
+                                <Trigger Property="IsEnabled" Value="False"><Setter TargetName="PickerBorder" Property="Opacity" Value="0.45"/></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Border Background="#F6F8FC" BorderBrush="#D9DFEA" BorderThickness="1" TextElement.Foreground="#222F43">
+        <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="54"/><RowDefinition Height="*"/><RowDefinition Height="36"/></Grid.RowDefinitions>
+            <Border Background="White" BorderBrush="#E4E8EF" BorderThickness="0,0,0,1" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="21,0,0,0" VerticalAlignment="Center">
+                        <Canvas Width="28" Height="28">
+                            <Path Fill="#92BEFF" Data="M2,5H12L16,9H26V24H2Z"/>
+                            <Path Fill="#1A56DF" Data="M4,9H26L22,24H0Z"/>
+                            <Path Fill="#E6F2FF" Data="M7,13H20L19,16H6Z M6,18H15L14,20H5Z"/>
+                        </Canvas>
+                        <TextBlock Text="培训班务工作台" FontSize="16" Margin="8,0,24,0" VerticalAlignment="Center"/>
+                        <Border Width="1" Height="18" Background="#DAE0EA"/>
+                        <TextBlock Text="{Binding SelectedItem.Header, ElementName=Workspace}" FontSize="14" Foreground="#53647B" VerticalAlignment="Center" Margin="22,0,0,0"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Button Style="{StaticResource TitleButton}" FontFamily="Microsoft YaHei UI" FontSize="12" Width="90" Command="{Binding OpenDebugCommand}" Content="模板调试" ToolTip="打开文件修改调试画面"/>
+                        <Button Style="{StaticResource TitleButton}" Content="&#xE921;" Click="MinimizeButton_Click" ToolTip="最小化"/>
+                        <Button Style="{StaticResource TitleButton}" Content="&#xE922;" Click="MaximizeButton_Click" ToolTip="最大化"/>
+                        <Button Style="{StaticResource CloseButton}" Content="&#xE8BB;" Click="CloseButton_Click" ToolTip="关闭"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <TabControl x:Name="Workspace" Grid.Row="1" Style="{StaticResource WorkspaceRail}" SelectedIndex="{Binding SelectedWorkspaceTabIndex, Mode=TwoWay}">
+                <TabItem Header="开班准备" Tag="M3,3H8V8H3Z M12,3H17V8H12Z M3,12H8V17H3Z M12,12H17V17H12Z">
+                    <Grid>
+                        <Grid.RowDefinitions><RowDefinition Height="84"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="354"/><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <DockPanel Grid.ColumnSpan="3">
+                            <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Height="39" Margin="12,0,0,0"
+                                    Command="{Binding ContinueToSignInCommand}" FontSize="14" ToolTip="先导入名单、课表并确认校区" ToolTipService.ShowOnDisabled="True">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="核对名单并制作签到表"/>
+                                    <Path Data="M1,7H14 M9,2L14,7L9,12" Width="16" Height="14" Stroke="White" StrokeThickness="1.6" Margin="12,0,0,0"/>
+                                </StackPanel>
+                            </Button>
+                            <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="24" ToolTip="{Binding EffectiveTrainingTitle}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Text" Value="{Binding EffectiveTrainingTitle, TargetNullValue=新建培训班}"/>
+                                        <Style.Triggers><DataTrigger Binding="{Binding EffectiveTrainingTitle}" Value=""><Setter Property="Text" Value="新建培训班"/></DataTrigger></Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </DockPanel>
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel>
+                                <Border Background="White" CornerRadius="10" BorderBrush="#E2E7EF" BorderThickness="1" Padding="20,18,20,20">
+                                    <StackPanel>
+                                        <TextBlock Text="本期资料" Style="{StaticResource Section}" Margin="0,0,0,4"/>
+                                        <Border Padding="0,16" BorderBrush="#E8EDF4" BorderThickness="0,0,0,1">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                <Border Width="34" Height="38" CornerRadius="6" Background="#E4F8EF" HorizontalAlignment="Left">
+                                                    <Path Width="20" Height="22" Fill="#0C996B" Data="M2,1 H13 L18,6 V21 H2Z M5,8H15V17H5Z M6,9H9V12H6Z M10,9H14V12H10Z M6,13H9V16H6Z M10,13H14V16H10Z"/>
+                                                </Border>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="名单" FontSize="14" Margin="0,0,10,0"/>
+                                                        <TextBlock Text="{Binding PersonnelPreparationStatus}" Style="{StaticResource ImportStatus}"/>
+                                                    </StackPanel>
+                                                    <TextBlock Text="{Binding PersonnelFileName, Mode=OneWay}" ToolTip="{Binding PersonnelFileName}" Margin="0,4,8,0" Foreground="#67758A" TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                                <Button Grid.Column="2" Style="{StaticResource BaseButton}" Content="选择名单" Margin="0" Height="31" Padding="11,0" Command="{Binding BrowsePersonnelCommand}"/>
+                                            </Grid>
+                                        </Border>
+                                        <Border Padding="0,16" BorderBrush="#E8EDF4" BorderThickness="0,0,0,1">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                <Border Width="34" Height="38" CornerRadius="6" Background="#E4F8EF" HorizontalAlignment="Left">
+                                                    <Path Width="20" Height="22" Fill="#0C996B" Data="M2,1 H13 L18,6 V21 H2Z M5,8H15V17H5Z M6,9H9V12H6Z M10,9H14V12H10Z M6,13H9V16H6Z M10,13H14V16H10Z"/>
+                                                </Border>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="课表" FontSize="14" Margin="0,0,10,0"/>
+                                                        <TextBlock Text="{Binding CoursePreparationStatus}" Style="{StaticResource ImportStatus}"/>
+                                                    </StackPanel>
+                                                    <TextBlock Text="{Binding Manual.CourseFileName, Mode=OneWay}" ToolTip="{Binding Manual.CourseFileName}" Margin="0,4,8,0" Foreground="#67758A" TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                                <Button Grid.Column="2" Style="{StaticResource BaseButton}" Content="选择课表" Margin="0" Height="31" Padding="11,0" Command="{Binding Manual.BrowseCourseCommand}"/>
+                                            </Grid>
+                                        </Border>
+                                        <DockPanel Margin="0,17,0,0">
+                                            <TextBlock Text="培训校区" FontSize="14" VerticalAlignment="Center"/>
+                                            <Border HorizontalAlignment="Right" Width="222" Background="#F0F3F8" Padding="3" CornerRadius="7">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="1"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                                    <Button Grid.Column="0" Height="31" Command="{Binding ShowCampusACampusCommand}" Content="示例甲校区"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource Win11SegmentButton}"><Style.Triggers><DataTrigger Binding="{Binding IsCampusACampusSelected}" Value="True"><Setter Property="Background" Value="White"/><Setter Property="Foreground" Value="#134CCE"/></DataTrigger></Style.Triggers></Style></Button.Style></Button>
+                                                    <Border Grid.Column="1" Background="#E1E1E1" Margin="0,6"/>
+                                                    <Button Grid.Column="2" Height="31" Command="{Binding ShowCampusBCampusCommand}" Content="示例乙校区"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource Win11SegmentButton}"><Style.Triggers><DataTrigger Binding="{Binding IsCampusBCampusSelected}" Value="True"><Setter Property="Background" Value="White"/><Setter Property="Foreground" Value="#134CCE"/></DataTrigger></Style.Triggers></Style></Button.Style></Button>
+                                                </Grid>
+                                            </Border>
+                                        </DockPanel>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#E2E7EF" BorderThickness="1" CornerRadius="10" Padding="20,18,20,10" Margin="0,16,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="材料进度" Style="{StaticResource Section}" Margin="0,0,0,8"/>
+                                        <Button Click="OpenMaterial_Click" Tag="1" Height="59" Margin="0" Padding="0" Background="Transparent"
+                                                BorderThickness="0" Style="{StaticResource MaterialLink}" ToolTip="打开签到表">
+                                            <DockPanel>
+                                                <Border Background="#E7F7F1" Width="34" Height="34" CornerRadius="8" Margin="0,0,12,0">
+                                                    <Path Data="M6,4H3V18H17V4H14 M7,2H13V6H7Z M6,11L9,14L14,9" Width="20" Height="20" Stroke="#138664" StrokeThickness="1.6" StrokeLineJoin="Round"/>
+                                                </Border>
+                                                <Path DockPanel.Dock="Right" Width="9" Height="12" Data="M2,1L7,6L2,11" Stroke="#8491A6" StrokeThickness="1.5" Margin="8,0,3,0"/>
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding SignInWorkflowStatus}" Style="{StaticResource MaterialStatus}"/>
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="签到表" FontSize="14"/>
+                                                    <TextBlock Text="按日期和时段排版" Margin="0,3,0,0" Foreground="#6B788C"/>
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Button>
+                                        <Button Click="OpenMaterial_Click" Tag="2" Height="59" Margin="0" Padding="0" Background="Transparent"
+                                                BorderThickness="0" Style="{StaticResource MaterialLink}" ToolTip="打开学员手册">
+                                            <DockPanel>
+                                                <Border Background="#EAF1FF" Width="34" Height="34" CornerRadius="8" Margin="0,0,12,0">
+                                                    <Path Data="M2,4Q6,2 10,5Q14,2 18,4V17Q14,15 10,18Q6,15 2,17Z M10,5V18" Width="20" Height="20" Stroke="#2560DB" StrokeThickness="1.6" StrokeLineJoin="Round"/>
+                                                </Border>
+                                                <Path DockPanel.Dock="Right" Width="9" Height="12" Data="M2,1L7,6L2,11" Stroke="#8491A6" StrokeThickness="1.5" Margin="8,0,3,0"/>
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding ManualWorkflowStatus}" Style="{StaticResource MaterialStatus}"/>
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="学员手册" FontSize="14"/>
+                                                    <TextBlock Text="套用本期名单和课表" Margin="0,3,0,0" Foreground="#6B788C"/>
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Button>
+                                        <Button Click="OpenMaterial_Click" Tag="3" Height="59" Margin="0" Padding="0" Background="Transparent"
+                                                BorderThickness="0" Style="{StaticResource MaterialLink}" ToolTip="打开三角座位牌">
+                                            <DockPanel>
+                                                <Border Background="#F1ECFD" Width="34" Height="34" CornerRadius="8" Margin="0,0,12,0">
+                                                    <Path Data="M2,16L6,4H15L18,16H2 M15,4L12,16 M7,10H10" Width="20" Height="20" Stroke="#7548CD" StrokeThickness="1.6" StrokeLineJoin="Round"/>
+                                                </Border>
+                                                <Path DockPanel.Dock="Right" Width="9" Height="12" Data="M2,1L7,6L2,11" Stroke="#8491A6" StrokeThickness="1.5" Margin="8,0,3,0"/>
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding SeatCardWorkflowStatus}" Style="{StaticResource MaterialStatus}"/>
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="三角座位牌" FontSize="14"/>
+                                                    <TextBlock Text="按出席名单批量排版" Margin="0,3,0,0" Foreground="#6B788C"/>
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Button>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </ScrollViewer>
+                        <Border Grid.Row="1" Grid.Column="2" Background="White" CornerRadius="10" BorderBrush="#E2E7EF" BorderThickness="1">
+                            <Grid>
+                                <Grid.Resources>
+                                    <CollectionViewSource x:Key="Preview" Source="{Binding Manual.Sessions}" Filter="FilterCourse"/>
+                                </Grid.Resources>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="74"/><RowDefinition Height="42"/><RowDefinition Height="*"/><RowDefinition Height="47"/>
+                                </Grid.RowDefinitions>
+                                <DockPanel Margin="22,0">
+                                    <TextBlock Text="课程安排" Style="{StaticResource Section}"/>
+                                    <TextBlock Text="{Binding Manual.CourseCount, StringFormat='共 {0} 项'}" VerticalAlignment="Center" Foreground="#697890" Margin="12,2,0,0"/>
+                                    <Border HorizontalAlignment="Right" VerticalAlignment="Center" Height="34" BorderThickness="1" BorderBrush="#D7DFEA" CornerRadius="6" Background="#FAFBFD" Width="218">
+                                        <DockPanel>
+                                            <Path Width="18" Height="18" Margin="10,0,6,0" Stroke="#6A788C" StrokeThickness="1.5" Data="M2,8 A6,6 0 1 0 14,8 A6,6 0 1 0 2,8 M12,12 L17,17"/>
+                                            <Grid>
+                                                <TextBlock Text="搜索课程、日期或授课单位" Foreground="#738096" VerticalAlignment="Center">
+                                                    <TextBlock.Style><Style TargetType="TextBlock">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                        <Style.Triggers><DataTrigger Binding="{Binding Text, ElementName=CourseQuery}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+                                                    </Style></TextBlock.Style>
+                                                </TextBlock>
+                                                <TextBox x:Name="CourseQuery" Background="Transparent" Height="30" BorderThickness="0" Padding="0" VerticalContentAlignment="Center"
+                                                         TextChanged="CourseQuery_Changed" AutomationProperties.Name="仅搜索课表预览" ToolTip="按日期、时段、课程或单位搜索，仅筛选预览"/>
+                                            </Grid>
+                                        </DockPanel>
+                                    </Border>
+                                </DockPanel>
+                                <Border Grid.Row="1" Background="#F5F7FB" BorderBrush="#E9EDF3" BorderThickness="0,1,0,1" Padding="22,0">
+                                    <Grid TextElement.Foreground="#5E6F86" VerticalAlignment="Center" TextElement.FontSize="13">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="108"/><ColumnDefinition Width="82"/><ColumnDefinition Width="*"/><ColumnDefinition Width="122"/></Grid.ColumnDefinitions>
+                                        <TextBlock Text="日期"/><TextBlock Grid.Column="1" Text="时段"/><TextBlock Grid.Column="2" Text="课程内容"/><TextBlock Grid.Column="3" Text="授课单位"/>
+                                    </Grid>
+                                </Border>
+                                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                    <ItemsControl x:Name="CourseRows" ItemsSource="{Binding Source={StaticResource Preview}}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border BorderBrush="#E9EDF3" BorderThickness="0,0,0,1" Padding="22,12" MinHeight="58">
+                                                    <Border.Style><Style TargetType="Border">
+                                                        <Setter Property="Background" Value="White"/>
+                                                        <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#F7FAFF"/></Trigger></Style.Triggers>
+                                                    </Style></Border.Style>
+                                                    <Grid VerticalAlignment="Center" TextElement.FontSize="14">
+                                                        <Grid.ColumnDefinitions><ColumnDefinition Width="108"/><ColumnDefinition Width="82"/><ColumnDefinition Width="*"/><ColumnDefinition Width="122"/></Grid.ColumnDefinitions>
+                                                        <TextBlock Text="{Binding DateText}" Foreground="#495973" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,8,0"/>
+                                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                            <Ellipse Fill="{Binding Foreground, ElementName=PeriodLabel}" Width="6" Height="6" Margin="0,0,7,0"/>
+                                                            <TextBlock x:Name="PeriodLabel" Text="{Binding PeriodText}" Style="{StaticResource CourseSlot}"/>
+                                                        </StackPanel>
+                                                        <TextBlock Grid.Column="2" Text="{Binding CourseName}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0"/>
+                                                        <TextBlock Grid.Column="3" Text="{Binding TeachingUnit}" Foreground="#495973" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                                <TextBlock Grid.Row="2" Foreground="#62728B" FontSize="14" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Setter Property="Text" Value="没有找到匹配课程，试试其他关键词"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding HasItems, ElementName=CourseRows}" Value="False"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                                                <DataTrigger Binding="{Binding Manual.CourseCount}" Value="0"><Setter Property="Text" Value="选择课表后，在这里核对日期、时段和课程。"/></DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <Border Grid.Row="3" BorderBrush="#E9EDF3" BorderThickness="0,1,0,0" Padding="22,0">
+                                    <DockPanel VerticalAlignment="Center" TextElement.Foreground="#69778D">
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Items.Count, ElementName=CourseRows, StringFormat='显示 {0} 项'}"/>
+                                        <TextBlock Text="仅供核对，搜索不影响生成的材料"/>
+                                    </DockPanel>
+                                </Border>
                             </Grid>
                         </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="ItemSurface" Property="Background" Value="#F0F0F0"/></Trigger>
-                            <Trigger Property="IsSelected" Value="True"><Setter TargetName="ItemSurface" Property="Background" Value="#E9F2FA"/><Setter TargetName="SelectionIndicator" Property="Visibility" Value="Visible"/></Trigger>
-                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="ItemSurface" Property="Opacity" Value="0.45"/></Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style x:Key="Win11ComboBox" TargetType="ComboBox">
-            <Setter Property="Height" Value="34"/>
-            <Setter Property="Padding" Value="10,0,32,0"/>
-            <Setter Property="Background" Value="#FFFFFF"/>
-            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
-            <Setter Property="BorderBrush" Value="#C8C8C8"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="ItemContainerStyle" Value="{StaticResource Win11ComboBoxItem}"/>
-            <Setter Property="HorizontalContentAlignment" Value="Left"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="ScrollViewer.CanContentScroll" Value="True"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="ComboBox">
-                        <Grid>
-                            <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
-                                <Grid>
-                                    <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" IsHitTestVisible="False"/>
-                                    <TextBlock x:Name="Chevron" Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="10" Foreground="#5D5D5D" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,11,0" IsHitTestVisible="False"/>
-                                    <ToggleButton Background="Transparent" BorderThickness="0" Focusable="False" IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
-                                        <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"/></ControlTemplate></ToggleButton.Template>
-                                    </ToggleButton>
-                                </Grid>
-                            </Border>
-                            <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
-                                <Border MinWidth="{TemplateBinding ActualWidth}" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" CornerRadius="7" Margin="0,4,0,8" Padding="0,3">
-                                    <Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="3" Direction="270" Opacity="0.18"/></Border.Effect>
-                                    <ScrollViewer MaxHeight="240" CanContentScroll="True" VerticalScrollBarVisibility="Auto"><ItemsPresenter/></ScrollViewer>
-                                </Border>
-                            </Popup>
-                        </Grid>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="#8A8A8A"/><Setter TargetName="Chrome" Property="Background" Value="#FCFCFC"/></Trigger>
-                            <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource Accent}"/><Setter TargetName="Chrome" Property="BorderThickness" Value="1,1,1,2"/></Trigger>
-                            <Trigger Property="IsDropDownOpen" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource Accent}"/><Setter TargetName="Chrome" Property="BorderThickness" Value="1,1,1,2"/><Setter TargetName="Chevron" Property="Text" Value="&#xE70E;"/></Trigger>
-                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Chrome" Property="Opacity" Value="0.45"/></Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style x:Key="Win11PriorityComboBox" TargetType="ComboBox" BasedOn="{StaticResource Win11ComboBox}">
-            <Setter Property="Width" Value="64"/>
-            <Setter Property="Height" Value="36"/>
-            <Setter Property="Padding" Value="9,0,26,0"/>
-            <Setter Property="Background" Value="#FAFAFA"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-        </Style>
-        <Style x:Key="Win11SegmentButton" TargetType="Button">
-            <Setter Property="Height" Value="36"/>
-            <Setter Property="Padding" Value="10,0"/>
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="SegmentSurface" Background="{TemplateBinding Background}" CornerRadius="5" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="SegmentSurface" Property="Background" Value="#EAEAEA"/></Trigger>
-                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="SegmentSurface" Property="Background" Value="#DFDFDF"/></Trigger>
-                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="SegmentSurface" Property="Opacity" Value="0.42"/></Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style x:Key="BuildingChoiceGroup" TargetType="Border">
-            <Setter Property="Height" Value="60"/>
-            <Setter Property="Background" Value="#FBFBFB"/>
-            <Setter Property="BorderBrush" Value="#E0E0E0"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="7"/>
-            <Setter Property="Padding" Value="3"/>
-            <Setter Property="Margin" Value="0,0,8,0"/>
-        </Style>
-        <Style x:Key="BuildingChoiceButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
-            <Setter Property="Height" Value="52"/>
-            <Setter Property="Margin" Value="0"/>
-            <Setter Property="Padding" Value="10,0"/>
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="0"/>
-        </Style>
-        <Style x:Key="MaterialStatus" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#695839"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Style.Triggers><DataTrigger Binding="{Binding Text, RelativeSource={RelativeSource Self}}" Value="已生成"><Setter Property="Foreground" Value="#196342"/><Setter Property="FontWeight" Value="SemiBold"/></DataTrigger></Style.Triggers>
-        </Style>
-        <Style x:Key="TitleButton" TargetType="Button">
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="Width" Value="46"/><Setter Property="Height" Value="48"/><Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="0"/><Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="10"/>
-            <Setter Property="shell:WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
-            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="B" Background="{TemplateBinding Background}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="#354C6B"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.7"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
-        </Style>
-        <Style x:Key="CloseButton" TargetType="Button" BasedOn="{StaticResource TitleButton}">
-            <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#C42B1C"/><Setter Property="Foreground" Value="White"/></Trigger></Style.Triggers>
-        </Style>
-        <Style TargetType="TextBox">
-            <Setter Property="Height" Value="38"/><Setter Property="Padding" Value="11,0"/><Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#C8C8C8"/><Setter Property="BorderThickness" Value="1"/>
-        </Style>
-        <Style TargetType="DataGrid">
-            <Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#E5E5E5"/><Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="GridLinesVisibility" Value="Horizontal"/><Setter Property="HorizontalGridLinesBrush" Value="#EEEEEE"/>
-            <Setter Property="VerticalGridLinesBrush" Value="Transparent"/><Setter Property="HeadersVisibility" Value="Column"/>
-            <Setter Property="RowHeaderWidth" Value="0"/><Setter Property="RowHeight" Value="38"/><Setter Property="ColumnHeaderHeight" Value="38"/>
-            <Setter Property="AlternatingRowBackground" Value="#FAFAFA"/><Setter Property="SelectionMode" Value="Extended"/>
-        </Style>
-        <Style TargetType="DataGridColumnHeader">
-            <Setter Property="Background" Value="#F8F8F8"/><Setter Property="Foreground" Value="#525252"/><Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="BorderBrush" Value="#E5E5E5"/><Setter Property="BorderThickness" Value="0,0,0,1"/><Setter Property="Padding" Value="10,0"/>
-        </Style>
-        <Style TargetType="DataGridCell"><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="10,0"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
-        <Style TargetType="TabControl"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/></Style>
-        <Style TargetType="TabItem">
-            <Setter Property="Foreground" Value="#5C5C5C"/><Setter Property="FontSize" Value="14"/><Setter Property="Padding" Value="16,9"/>
-            <Setter Property="Margin" Value="0,0,4,0"/><Setter Property="Template"><Setter.Value>
-                <ControlTemplate TargetType="TabItem">
-                    <Border x:Name="TabBorder" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,2" Padding="{TemplateBinding Padding}">
-                        <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsSelected" Value="True"><Setter TargetName="TabBorder" Property="BorderBrush" Value="#214885"/><Setter Property="Foreground" Value="#005A9E"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="TabBorder" Property="Background" Value="#ECECEC"/></Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value></Setter>
-        </Style>
-        <Style x:Key="RoomTileToggle" TargetType="ToggleButton">
-            <Setter Property="Width" Value="58"/>
-            <Setter Property="Height" Value="42"/>
-            <Setter Property="Margin" Value="0,0,5,5"/>
-            <Setter Property="Padding" Value="5,3"/>
-            <Setter Property="Background" Value="#FFFFFF"/>
-            <Setter Property="BorderBrush" Value="#D8D8D8"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="ToggleButton">
-                        <Border x:Name="Tile" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tile" Property="BorderBrush" Value="#0067C0"/><Setter TargetName="Tile" Property="Background" Value="#F5FAFF"/></Trigger>
-                            <Trigger Property="IsChecked" Value="True"><Setter TargetName="Tile" Property="Background" Value="#E9F2FA"/><Setter TargetName="Tile" Property="BorderBrush" Value="#0067C0"/></Trigger>
-                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Tile" Property="Opacity" Value="0.45"/></Trigger>
-                            <DataTrigger Binding="{Binding IsLocked}" Value="True"><Setter TargetName="Tile" Property="Background" Value="#E5E5E5"/><Setter TargetName="Tile" Property="BorderBrush" Value="#B8B8B8"/><Setter Property="Foreground" Value="#777777"/><Setter Property="Cursor" Value="Arrow"/></DataTrigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style x:Key="Win11CalendarDayButton" TargetType="CalendarDayButton">
-            <Setter Property="Width" Value="34"/>
-            <Setter Property="Height" Value="32"/>
-            <Setter Property="Margin" Value="1"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="Foreground" Value="#202020"/>
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderBrush" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="HorizontalContentAlignment" Value="Center"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="CalendarDayButton">
-                        <Border x:Name="DayBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="16">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="DayBorder" Property="Background" Value="#EDEDED"/></Trigger>
-                            <Trigger Property="IsToday" Value="True"><Setter TargetName="DayBorder" Property="BorderBrush" Value="#0067C0"/></Trigger>
-                            <Trigger Property="IsSelected" Value="True"><Setter TargetName="DayBorder" Property="Background" Value="#0067C0"/><Setter TargetName="DayBorder" Property="BorderBrush" Value="#0067C0"/><Setter Property="Foreground" Value="White"/></Trigger>
-                            <Trigger Property="IsInactive" Value="True"><Setter Property="Foreground" Value="#999999"/></Trigger>
-                            <Trigger Property="IsBlackedOut" Value="True"><Setter Property="Opacity" Value="0.28"/><Setter Property="IsHitTestVisible" Value="False"/></Trigger>
-                            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.28"/></Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style x:Key="Win11CalendarButton" TargetType="CalendarButton">
-            <Setter Property="Width" Value="72"/>
-            <Setter Property="Height" Value="50"/>
-            <Setter Property="Margin" Value="2"/>
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderBrush" Value="Transparent"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="CalendarButton">
-                        <Border x:Name="MonthBorder" Background="{TemplateBinding Background}" CornerRadius="6">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="MonthBorder" Property="Background" Value="#EDEDED"/></Trigger>
-                            <Trigger Property="IsInactive" Value="True"><Setter Property="Opacity" Value="0.35"/></Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style x:Key="Win11Calendar" TargetType="Calendar">
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="FontFamily" Value="Microsoft YaHei UI"/>
-            <Setter Property="CalendarDayButtonStyle" Value="{StaticResource Win11CalendarDayButton}"/>
-            <Setter Property="CalendarButtonStyle" Value="{StaticResource Win11CalendarButton}"/>
-        </Style>
-        <Style x:Key="Win11DatePicker" TargetType="DatePicker">
-            <Setter Property="Height" Value="38"/>
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="Foreground" Value="#202020"/>
-            <Setter Property="BorderBrush" Value="#C8C8C8"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="SelectedDateFormat" Value="Short"/>
-            <Setter Property="CalendarStyle" Value="{StaticResource Win11Calendar}"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="DatePicker">
-                        <Grid>
-                            <Border x:Name="PickerBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
-                                <Grid>
-                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="34"/></Grid.ColumnDefinitions>
-                                    <DatePickerTextBox x:Name="PART_TextBox" Background="Transparent" BorderThickness="0" Padding="9,0,2,0" VerticalContentAlignment="Center"/>
-                                    <Button x:Name="PART_Button" Grid.Column="1" Background="Transparent" BorderThickness="0" Focusable="False" Cursor="Hand" ToolTip="选择日期">
-                                        <TextBlock Text="&#xE787;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="#606060" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                    </Button>
-                                </Grid>
-                            </Border>
-                            <Popup x:Name="PART_Popup" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_TextBox}" AllowsTransparency="True" StaysOpen="False" IsOpen="{TemplateBinding IsDropDownOpen}">
-                                <Border Background="White" BorderBrush="#D2D2D2" BorderThickness="1" CornerRadius="8" Padding="8" Margin="0,4,0,0">
-                                    <Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="4" Opacity="0.18"/></Border.Effect>
-                                    <Calendar x:Name="PART_Calendar" Style="{StaticResource Win11Calendar}"/>
-                                </Border>
-                            </Popup>
-                        </Grid>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="PickerBorder" Property="BorderBrush" Value="#0067C0"/><Setter TargetName="PickerBorder" Property="BorderThickness" Value="1,1,1,2"/></Trigger>
-                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="PickerBorder" Property="BorderBrush" Value="#8A8A8A"/></Trigger>
-                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="PickerBorder" Property="Opacity" Value="0.45"/></Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-    </Window.Resources>
-
-    <Border Background="#F2F4F7" BorderBrush="#D8D8D8" BorderThickness="1" CornerRadius="8">
-        <Grid>
-            <Grid.RowDefinitions><RowDefinition Height="48"/><RowDefinition Height="*"/><RowDefinition Height="44"/></Grid.RowDefinitions>
-
-            <Grid Grid.Row="0" Background="#1C314D" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
-                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="18,0,0,0">
-                    <Border Width="24" Height="24" CornerRadius="5" Background="#0067C0" Margin="0,0,10,0">
-                        <TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12"/>
-                    </Border>
-                    <TextBlock Text="培训班务工作台" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="White"/>
-                </StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal">
-                    <Button Style="{StaticResource TitleButton}" FontFamily="Microsoft YaHei UI" FontSize="12" Width="90" Command="{Binding OpenDebugCommand}" Content="模板调试" ToolTip="打开文件修改调试画面"/>
-                    <Button Style="{StaticResource TitleButton}" Content="&#xE921;" Click="MinimizeButton_Click" ToolTip="最小化"/>
-                    <Button Style="{StaticResource TitleButton}" Content="&#xE922;" Click="MaximizeButton_Click" ToolTip="最大化"/>
-                    <Button Style="{StaticResource CloseButton}" Content="&#xE8BB;" Click="CloseButton_Click" ToolTip="关闭"/>
-                </StackPanel>
-            </Grid>
-
-            <Grid Grid.Row="1" Margin="20,10,20,10">
-                <TabControl SelectedIndex="{Binding SelectedWorkspaceTabIndex, Mode=TwoWay}">
-                    <TabItem Header="1 开班准备">
-                        <Grid Margin="0,10,0,0" TextElement.Foreground="#1F2E40" TextElement.FontWeight="Normal">
-                            <Grid.ColumnDefinitions><ColumnDefinition Width="43*"/><ColumnDefinition Width="57*"/></Grid.ColumnDefinitions>
-                            <Border Background="White" Padding="26,22,26,18">
-                                <Grid>
-                                    <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                                        <StackPanel>
-                                            <TextBlock Text="本期资料" FontSize="21" FontWeight="SemiBold" Foreground="#192E48" Margin="0,0,0,6"/>
-                                            <Border BorderBrush="#E1E6EC" BorderThickness="0,0,0,1" Padding="0,14">
-                                                <Grid>
-                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                                    <StackPanel Margin="0,0,12,0" VerticalAlignment="Center">
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <TextBlock Text="名单" FontWeight="SemiBold" FontSize="15"/>
-                                                            <TextBlock Text="{Binding PersonnelPreparationStatus}" Foreground="#31604D" Margin="16,2,0,0"/>
-                                                        </StackPanel>
-                                                        <TextBlock Text="{Binding PersonnelFileName, Mode=OneWay}" Margin="0,4,0,0" Foreground="#57667B" TextTrimming="CharacterEllipsis" ToolTip="{Binding PersonnelFileName}"/>
-                                                    </StackPanel>
-                                                    <Button Grid.Column="1" Command="{Binding BrowsePersonnelCommand}" Style="{StaticResource BaseButton}" Margin="0" Content="选择名单" Width="105"/>
-                                                </Grid>
-                                            </Border>
-                                            <Border BorderBrush="#E1E6EC" BorderThickness="0,0,0,1" Padding="0,14">
-                                                <Grid>
-                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                                    <StackPanel Margin="0,0,12,0" VerticalAlignment="Center">
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <TextBlock Text="课表" FontWeight="SemiBold" FontSize="15"/>
-                                                            <TextBlock Text="{Binding CoursePreparationStatus}" Foreground="#31604D" Margin="16,2,0,0"/>
-                                                        </StackPanel>
-                                                        <TextBlock Text="{Binding Manual.CourseFileName, Mode=OneWay}" Margin="0,4,0,0" Foreground="#57667B" TextTrimming="CharacterEllipsis" ToolTip="{Binding Manual.CourseFileName}"/>
-                                                    </StackPanel>
-                                                    <Button Grid.Column="1" Command="{Binding Manual.BrowseCourseCommand}" Style="{StaticResource BaseButton}" Margin="0" Content="选择课表" Width="105"/>
-                                                </Grid>
-                                            </Border>
-                                            <DockPanel Margin="0,15,0,22">
-                                                <TextBlock Text="培训校区" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center"/>
-                                                <Border HorizontalAlignment="Right" Width="246" Background="#EDF0F4" Padding="3" CornerRadius="4">
-                                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="1"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                                <Button Grid.Column="0" Command="{Binding ShowCampusACampusCommand}" Content="示例甲校区"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource Win11SegmentButton}"><Style.Triggers><DataTrigger Binding="{Binding IsCampusACampusSelected}" Value="True"><Setter Property="Background" Value="#0067C0"/><Setter Property="Foreground" Value="White"/></DataTrigger></Style.Triggers></Style></Button.Style></Button>
-                                                <Border Grid.Column="1" Background="#E1E1E1" Margin="0,6"/>
-                                                <Button Grid.Column="2" Command="{Binding ShowCampusBCampusCommand}" Content="示例乙校区"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource Win11SegmentButton}"><Style.Triggers><DataTrigger Binding="{Binding IsCampusBCampusSelected}" Value="True"><Setter Property="Background" Value="#0067C0"/><Setter Property="Foreground" Value="White"/></DataTrigger></Style.Triggers></Style></Button.Style></Button>
-                                            </Grid>
-                                                </Border>
-                                            </DockPanel>
-                                            <TextBlock Text="材料进度" FontWeight="SemiBold" FontSize="18" Foreground="#192E48" Margin="0,0,0,6"/>
-                                            <Grid Margin="0,9">
-                                                <Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                                <TextBlock Text="签到表" FontSize="14"/>
-                                                <TextBlock Grid.Column="1" Text="按日期和时段排版" Foreground="#5C6879" VerticalAlignment="Center"/>
-                                                <TextBlock Grid.Column="2" Text="{Binding SignInWorkflowStatus}" Style="{StaticResource MaterialStatus}"/>
-                                            </Grid>
-                                            <Grid Margin="0,9">
-                                                <Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                                <TextBlock Text="学员手册" FontSize="14"/>
-                                                <TextBlock Grid.Column="1" Text="套用本期名单和课表" Foreground="#5C6879" VerticalAlignment="Center"/>
-                                                <TextBlock Grid.Column="2" Text="{Binding ManualWorkflowStatus}" Style="{StaticResource MaterialStatus}"/>
-                                            </Grid>
-                                            <Grid Margin="0,9">
-                                                <Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                                <TextBlock Text="三角座位牌" FontSize="14"/>
-                                                <TextBlock Grid.Column="1" Text="按出席名单批量排版" Foreground="#5C6879" VerticalAlignment="Center"/>
-                                                <TextBlock Grid.Column="2" Text="{Binding SeatCardWorkflowStatus}" Style="{StaticResource MaterialStatus}"/>
-                                            </Grid>
-                                        </StackPanel>
-                                    </ScrollViewer>
-                                    <Button Grid.Row="1" Style="{StaticResource PrimaryButton}" Height="42" Margin="0,14,0,0" Command="{Binding ContinueToSignInCommand}" Content="核对名单并制作签到表" FontSize="15" Background="#214885" BorderBrush="#214885" ToolTip="先导入名单、课表并确认校区" ToolTipService.ShowOnDisabled="True"/>
-                                </Grid>
-                            </Border>
-                            <Border Grid.Column="1" Padding="32,17,32,24" Background="#DFE5EC">
-                                <Grid>
-                                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-                                    <DockPanel Margin="0,0,0,14">
-                                        <TextBlock Text="课表预览" Foreground="#334762" FontWeight="SemiBold" FontSize="14"/>
-                                        <TextBlock Text="{Binding CoursePreparationStatus}" HorizontalAlignment="Right" Foreground="#465972"/>
-                                    </DockPanel>
-                                    <Border Grid.Row="1" Background="White" Padding="30" BorderBrush="#D0D7E0" BorderThickness="1">
-                                        <Grid>
-                                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-                                            <TextBlock Text="{Binding EffectiveTrainingTitle}" TextWrapping="Wrap" HorizontalAlignment="Center" FontSize="16" Foreground="#3F536E"/>
-                                            <TextBlock Grid.Row="1" Text="课程安排表" FontFamily="SimSun" FontSize="27" FontWeight="Bold" Foreground="#172D48" Margin="0,9,0,25" HorizontalAlignment="Center"/>
-                                            <Border Grid.Row="2" BorderBrush="#2C405B" BorderThickness="0,2,0,1" Padding="8,11">
-                                                <Grid TextElement.FontWeight="SemiBold" TextElement.Foreground="#203851">
-                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition Width="80"/><ColumnDefinition Width="*"/><ColumnDefinition Width="112"/></Grid.ColumnDefinitions>
-                                                    <TextBlock Text="日期"/><TextBlock Grid.Column="1" Text="时段"/><TextBlock Grid.Column="2" Text="课程内容"/><TextBlock Grid.Column="3" Text="授课单位"/>
-                                                </Grid>
-                                            </Border>
-                                            <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                                                <ItemsControl ItemsSource="{Binding Manual.Sessions}">
-                                                    <ItemsControl.ItemTemplate>
-                                                        <DataTemplate>
-                                                            <Border BorderBrush="#D7DFE9" BorderThickness="0,0,0,1" Padding="8,14">
-                                                                <Grid TextElement.FontSize="14">
-                                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition Width="80"/><ColumnDefinition Width="*"/><ColumnDefinition Width="112"/></Grid.ColumnDefinitions>
-                                                                    <TextBlock Text="{Binding DateText}" TextWrapping="Wrap"/>
-                                                                    <TextBlock Grid.Column="1" Text="{Binding PeriodText}"/>
-                                                                    <TextBlock Grid.Column="2" Text="{Binding CourseName}" Margin="0,0,10,0" TextWrapping="Wrap"/>
-                                                                    <TextBlock Grid.Column="3" Text="{Binding TeachingUnit}" TextWrapping="Wrap"/>
-                                                                </Grid>
-                                                            </Border>
-                                                        </DataTemplate>
-                                                    </ItemsControl.ItemTemplate>
-                                                </ItemsControl>
-                                            </ScrollViewer>
-                                            <TextBlock Grid.Row="3" Text="选择课表后，在这里核对日期、时段和课程。" Foreground="#657388" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="15">
-                                                <TextBlock.Style><Style TargetType="TextBlock">
-                                                    <Setter Property="Visibility" Value="Collapsed"/>
-                                                    <Style.Triggers><DataTrigger Binding="{Binding Manual.CourseCount}" Value="0"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
-                                                </Style></TextBlock.Style>
-                                            </TextBlock>
-                                        </Grid>
-                                    </Border>
-                                </Grid>
-                            </Border>
-                        </Grid>
-                    </TabItem>
-                    <TabItem Header="2 生成签到表">
+                    </Grid>
+                </TabItem>
+                    <TabItem Header="生成签到表" Tag="M6,4H3V18H17V4H14 M7,2H13V6H7Z M6,11L9,14L14,9">
                         <Grid Margin="0,18,0,0">
-                            <Grid.ColumnDefinitions><ColumnDefinition Width="2.1*"/><ColumnDefinition Width="20"/><ColumnDefinition Width="1*"/></Grid.ColumnDefinitions>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="2.1*"/><ColumnDefinition Width="20"/><ColumnDefinition Width="1*" MinWidth="383"/></Grid.ColumnDefinitions>
                             <Grid Grid.Column="0">
                                 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
                                 <Border Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="22" Margin="0,0,0,16">
                                     <Grid>
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <Border Width="48" Height="48" CornerRadius="8" Background="#E9F2FA" Margin="0,0,16,0">
-                                            <TextBlock Text="&#xE8E5;" FontFamily="Segoe MDL2 Assets" Foreground="#0067C0" FontSize="21" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            <TextBlock Text="&#xE8E5;" FontFamily="Segoe MDL2 Assets" Foreground="#285FE5" FontSize="21" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                            <TextBlock Text="{Binding PersonnelFileName, Mode=OneWay}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" TextTrimming="CharacterEllipsis"/>
-                                            <TextBlock Foreground="{StaticResource TextSecondary}" Margin="0,4,0,0"><Run Text="已识别 "/><Run Text="{Binding ImportedRowCount, Mode=OneWay}" FontWeight="Bold" Foreground="#0067C0"/><Run Text=" 人 · 支持 .xls 和 .xlsx"/></TextBlock>
+                                            <TextBlock Text="{Binding PersonnelFileName, Mode=OneWay}" FontSize="15" FontWeight="Normal" Foreground="{StaticResource TextPrimary}" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Foreground="{StaticResource TextSecondary}" Margin="0,4,0,0"><Run Text="已识别 "/><Run Text="{Binding ImportedRowCount, Mode=OneWay}" FontWeight="Bold" Foreground="#285FE5"/><Run Text=" 人 · 支持 .xls 和 .xlsx"/></TextBlock>
                                         </StackPanel>
                                         <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                                             <Button Style="{StaticResource BaseButton}" Command="{Binding ClearPersonnelCommand}" ToolTip="清除当前名单"><TextBlock Text="&#xE894;" FontFamily="Segoe MDL2 Assets"/></Button>
@@ -490,7 +621,7 @@
                                 <Border Grid.Row="1" Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="18">
                                     <Grid>
                                         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-                                        <TextBlock Text="人员预览" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="2,0,0,13"/>
+                                        <TextBlock Text="人员预览" FontSize="16" FontWeight="Normal" Foreground="{StaticResource TextPrimary}" Margin="2,0,0,13"/>
                                         <Border Grid.Row="1" Background="#FFF8E6" BorderBrush="#E6B85C" BorderThickness="1" CornerRadius="6" Padding="10,7" Margin="0,0,0,10" Visibility="{Binding HasIgnoredPositionNotice, Converter={StaticResource BooleanToVisibility}}">
                                             <Grid>
                                                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
@@ -503,7 +634,7 @@
                                                 <DataGridTextColumn Header="序号" Binding="{Binding [StudentNo]}" Width="54" IsReadOnly="True"/>
                                                 <DataGridTextColumn Header="姓名" Binding="{Binding [Name]}" Width="80" IsReadOnly="True"/>
                                                 <DataGridTextColumn Header="性别" Binding="{Binding [Gender]}" Width="54" IsReadOnly="True"/>
-                                                <DataGridTextColumn Header="单位" Binding="{Binding [Position]}" Width="*" IsReadOnly="True"/>
+                                                <DataGridTextColumn Header="单位" Binding="{Binding [Position]}" Width="*" MinWidth="96" IsReadOnly="True"/>
                                                 <DataGridTextColumn Header="联系电话" Binding="{Binding [Phone]}" Width="105" IsReadOnly="True"/>
                                                 <DataGridTemplateColumn Header="住宿方式" Width="110">
                                                     <DataGridTemplateColumn.CellTemplate>
@@ -525,20 +656,20 @@
                             <StackPanel Margin="0,0,4,0">
                                 <Border Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="22" Margin="0,0,0,16">
                                     <StackPanel>
-                                        <TextBlock Text="输出" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}"/>
+                                        <TextBlock Text="输出" FontSize="16" FontWeight="Normal" Foreground="{StaticResource TextPrimary}"/>
                                         <TextBlock Text="{Binding OutputDirectory, StringFormat=文件将保存到：{0}}" Foreground="{StaticResource TextSecondary}" Margin="0,5,0,14" TextWrapping="Wrap"/>
-                                        <Grid Margin="0,0,0,14"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="当前校区" FontWeight="SemiBold"/><TextBlock Text="{Binding SelectedCampusName}" Foreground="#0067C0" FontSize="12" Margin="0,3,0,0"/></StackPanel><Button Grid.Column="1" Style="{StaticResource BaseButton}" Command="{Binding OpenBuildingRoomsCommand}" Content="选择房间" Margin="0"/></Grid>
-                                        <TextBlock Text="班名（留空时从名单读取）" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,8"/>
+                                        <Grid Margin="0,0,0,14"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="当前校区" FontWeight="Normal"/><TextBlock Text="{Binding SelectedCampusName}" Foreground="#285FE5" FontSize="12" Margin="0,3,0,0"/></StackPanel><Button Grid.Column="1" Style="{StaticResource BaseButton}" Command="{Binding OpenBuildingRoomsCommand}" Content="选择房间" Margin="0"/></Grid>
+                                        <TextBlock Text="班名（留空时从名单读取）" FontWeight="Normal" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,8"/>
                                         <TextBox Text="{Binding ManualTrainingTitle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ToolTip="手动填写时优先使用该班名" Margin="0,0,0,14"/>
-                                        <TextBlock Text="培训日期" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,8"/>
+                                        <TextBlock Text="培训日期" FontWeight="Normal" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,8"/>
                                         <Grid Margin="0,0,0,5">
                                             <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="28"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                                             <DatePicker Grid.Column="0" Style="{StaticResource Win11DatePicker}" Language="zh-CN" SelectedDate="{Binding TrainingStartDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" DisplayDateStart="{Binding MinimumTrainingDate, Mode=OneWay}"/>
                                             <TextBlock Grid.Column="1" Text="至" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}"/>
                                             <DatePicker Grid.Column="2" Style="{StaticResource Win11DatePicker}" Language="zh-CN" SelectedDate="{Binding TrainingEndDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" DisplayDateStart="{Binding TrainingEndMinimumDate, Mode=OneWay}"/>
                                         </Grid>
-                                        <TextBlock Text="{Binding TrainingDateDisplay}" FontSize="11" Foreground="#0067C0" Margin="1,0,0,14" TextTrimming="CharacterEllipsis"/>
-                                        <TextBlock Text="住宿分配" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,8"/>
+                                        <TextBlock Text="{Binding TrainingDateDisplay}" FontSize="11" Foreground="#285FE5" Margin="1,0,0,14" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="住宿分配" FontWeight="Normal" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,8"/>
                                         <Border Background="#F7F7F7" BorderBrush="#E1E1E1" BorderThickness="1" CornerRadius="8" Padding="3" Margin="0,0,0,10">
                                             <Grid>
                                                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="1"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -557,7 +688,7 @@
                                         </Button>
                                         <Expander Header="分房预览" IsExpanded="True" Visibility="{Binding HasAllocationPreview, Converter={StaticResource BooleanToVisibility}}" Margin="0,0,0,16">
                                             <StackPanel Margin="0,8,0,0">
-                                                <TextBlock Text="{Binding AllocationSummaryText}" Foreground="#0067C0" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                                <TextBlock Text="{Binding AllocationSummaryText}" Foreground="#285FE5" TextWrapping="Wrap" Margin="0,0,0,8"/>
                                                 <DataGrid ItemsSource="{Binding AllocationPreview}" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" MaxHeight="220" HeadersVisibility="Column" FontSize="11">
                                                     <DataGrid.Columns>
                                                         <DataGridTextColumn Header="姓名" Binding="{Binding StudentName}" Width="64"/>
@@ -566,7 +697,7 @@
                                                         <DataGridTextColumn Header="校区" Binding="{Binding Campus}" Width="72"/>
                                                         <DataGridTextColumn Header="楼栋" Binding="{Binding BuildingName}" Width="86"/>
                                                         <DataGridTextColumn Header="房号" Binding="{Binding RoomNumber}" Width="64"/>
-                                                        <DataGridTextColumn Header="同住人员" Binding="{Binding Roommates}" Width="*"/>
+                                                        <DataGridTextColumn Header="同住人员" Binding="{Binding Roommates}" Width="*" MinWidth="96"/>
                                                     </DataGrid.Columns>
                                                 </DataGrid>
                                             </StackPanel>
@@ -608,7 +739,7 @@
                                 </Border>
                                 <Border Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="18">
                                     <StackPanel>
-                                        <TextBlock Text="最近生成" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="2,0,0,12"/>
+                                        <TextBlock Text="最近生成" FontSize="16" FontWeight="Normal" Foreground="{StaticResource TextPrimary}" Margin="2,0,0,12"/>
                                         <ItemsControl ItemsSource="{Binding History, Mode=OneWay}">
                                             <ItemsControl.ItemTemplate><DataTemplate>
                                                 <Grid Margin="2,0,2,10"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -625,12 +756,12 @@
                                 <Border Width="320" Padding="26,24" HorizontalAlignment="Center" VerticalAlignment="Center" Background="White" BorderBrush="#D0D0D0" BorderThickness="1" CornerRadius="8">
                                     <StackPanel>
                                         <Border Width="42" Height="42" CornerRadius="8" Background="#E9F2FA" HorizontalAlignment="Center" Margin="0,0,0,14">
-                                            <TextBlock Text="&#xE74E;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="#0067C0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            <TextBlock Text="&#xE74E;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="#285FE5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
-                                        <TextBlock Text="正在生成签到表" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="正在生成签到表" FontSize="16" FontWeight="Normal" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Center"/>
                                         <TextBlock Text="{Binding GenerationProgressText}" FontSize="12" Foreground="{StaticResource TextSecondary}" HorizontalAlignment="Center" Margin="0,6,0,16"/>
-                                        <ProgressBar Height="4" Minimum="0" Maximum="100" Value="{Binding GenerationProgressValue, Mode=OneWay}" Foreground="#0067C0" Background="#E5E5E5" BorderThickness="0"/>
-                                        <TextBlock Text="{Binding GenerationProgressValue, StringFormat={}{0:0}%}" Foreground="#0067C0" FontSize="11" HorizontalAlignment="Center" Margin="0,7,0,8"/>
+                                        <ProgressBar Height="4" Minimum="0" Maximum="100" Value="{Binding GenerationProgressValue, Mode=OneWay}" Foreground="#285FE5" Background="#E1E7F0" BorderThickness="0"/>
+                                        <TextBlock Text="{Binding GenerationProgressValue, StringFormat={}{0:0}%}" Foreground="#285FE5" FontSize="11" HorizontalAlignment="Center" Margin="0,7,0,8"/>
                                         <Button Style="{StaticResource BaseButton}" Command="{Binding CancelGenerationCommand}" Content="取消生成" HorizontalAlignment="Center" Margin="0"/>
                                     </StackPanel>
                                 </Border>
@@ -638,57 +769,57 @@
                         </Grid>
                     </TabItem>
 
-                    <TabItem Header="3 生成学员手册">
+                    <TabItem Header="生成学员手册" Tag="M2,4Q6,2 10,5Q14,2 18,4V17Q14,15 10,18Q6,15 2,17Z M10,5V18">
                         <views:ManualView DataContext="{Binding Manual}"/>
                     </TabItem>
 
-                    <TabItem Header="4 生成座位牌">
+                    <TabItem Header="生成座位牌" Tag="M2,16L6,4H15L18,16H2 M15,4L12,16 M7,10H10">
                         <views:SeatCardView DataContext="{Binding SeatCard}"/>
                     </TabItem>
 
-                    <TabItem Header="楼栋信息">
+                    <TabItem Header="楼栋信息" Tag="M1,18H19 M4,18V3H12V18 M12,8H17V18 M7,7H9 M7,11H9 M7,15H9" Margin="0,28,0,2">
                         <Grid Margin="0,10,0,0">
                             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
                             <Grid>
                                 <StackPanel Orientation="Horizontal">
-                                    <Button Command="{Binding ShowCampusACampusCommand}" Width="190" Height="40" Padding="14,0"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource BaseButton}"><Setter Property="Background" Value="White"/><Style.Triggers><DataTrigger Binding="{Binding IsCampusACampusSelected}" Value="True"><Setter Property="Background" Value="#0067C0"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="#0067C0"/></DataTrigger></Style.Triggers></Style></Button.Style><StackPanel Orientation="Horizontal"><TextBlock Text="示例甲校区" FontWeight="SemiBold"/><TextBlock Margin="8,0,0,0"><Run Text="("/><Run Text="{Binding CampusACampusRoomCount, Mode=OneWay}"/><Run Text="间)"/></TextBlock></StackPanel></Button>
-                                    <Button Command="{Binding ShowCampusBCampusCommand}" Width="190" Height="40" Padding="14,0"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource BaseButton}"><Setter Property="Background" Value="White"/><Style.Triggers><DataTrigger Binding="{Binding IsCampusBCampusSelected}" Value="True"><Setter Property="Background" Value="#0067C0"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="#0067C0"/></DataTrigger></Style.Triggers></Style></Button.Style><StackPanel Orientation="Horizontal"><TextBlock Text="示例乙校区" FontWeight="SemiBold"/><TextBlock Margin="8,0,0,0"><Run Text="("/><Run Text="{Binding CampusBCampusRoomCount, Mode=OneWay}"/><Run Text="间)"/></TextBlock></StackPanel></Button>
+                                    <Button Command="{Binding ShowCampusACampusCommand}" Width="190" Height="40" Padding="14,0"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource BaseButton}"><Setter Property="Background" Value="White"/><Style.Triggers><DataTrigger Binding="{Binding IsCampusACampusSelected}" Value="True"><Setter Property="Background" Value="#285FE5"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="#285FE5"/></DataTrigger></Style.Triggers></Style></Button.Style><StackPanel Orientation="Horizontal"><TextBlock Text="示例甲校区" FontWeight="Normal"/><TextBlock Margin="8,0,0,0"><Run Text="("/><Run Text="{Binding CampusACampusRoomCount, Mode=OneWay}"/><Run Text="间)"/></TextBlock></StackPanel></Button>
+                                    <Button Command="{Binding ShowCampusBCampusCommand}" Width="190" Height="40" Padding="14,0"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource BaseButton}"><Setter Property="Background" Value="White"/><Style.Triggers><DataTrigger Binding="{Binding IsCampusBCampusSelected}" Value="True"><Setter Property="Background" Value="#285FE5"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="#285FE5"/></DataTrigger></Style.Triggers></Style></Button.Style><StackPanel Orientation="Horizontal"><TextBlock Text="示例乙校区" FontWeight="Normal"/><TextBlock Margin="8,0,0,0"><Run Text="("/><Run Text="{Binding CampusBCampusRoomCount, Mode=OneWay}"/><Run Text="间)"/></TextBlock></StackPanel></Button>
                                 </StackPanel>
                                 <Grid HorizontalAlignment="Right" Width="300" VerticalAlignment="Center"><TextBox Text="{Binding BuildingSearchText, UpdateSourceTrigger=PropertyChanged}" Padding="36,0,10,0" ToolTip="搜索当前楼栋的房号、楼层或房型"/><TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" Foreground="#666" Margin="12,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" IsHitTestVisible="False"/></Grid>
                             </Grid>
                             <Grid Grid.Row="1" Margin="0,7,0,0">
                                 <StackPanel Orientation="Horizontal" Visibility="{Binding IsCampusACampusSelected, Converter={StaticResource BooleanToVisibility}}">
-                                    <StackPanel Orientation="Horizontal" Width="82" VerticalAlignment="Center" Margin="0,0,8,0"><TextBlock Text="&#xE8CB;" FontFamily="Segoe MDL2 Assets" Foreground="#0067C0" Margin="0,0,7,0" VerticalAlignment="Center"/><TextBlock Text="优先顺序" Foreground="{StaticResource TextSecondary}" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
+                                    <StackPanel Orientation="Horizontal" Width="82" VerticalAlignment="Center" Margin="0,0,8,0"><TextBlock Text="&#xE8CB;" FontFamily="Segoe MDL2 Assets" Foreground="#285FE5" Margin="0,0,7,0" VerticalAlignment="Center"/><TextBlock Text="优先顺序" Foreground="{StaticResource TextSecondary}" FontWeight="Normal" VerticalAlignment="Center"/></StackPanel>
                                     <Border Style="{StaticResource BuildingChoiceGroup}" Width="278">
                                         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                            <Button Grid.Column="0" Command="{Binding ShowExampleBuildingABuildingCommand}"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource BuildingChoiceButton}"><Style.Triggers><DataTrigger Binding="{Binding IsExampleBuildingABuildingSelected}" Value="True"><Setter Property="Background" Value="#E9F2FA"/><Setter Property="Foreground" Value="#005A9E"/></DataTrigger></Style.Triggers></Style></Button.Style><StackPanel><TextBlock Text="示例甲栋" FontSize="15" FontWeight="SemiBold"/><TextBlock FontSize="11" Foreground="#666"><Run Text="示例旧楼名甲 · "/><Run Text="{Binding ExampleBuildingABuildingRoomCount, Mode=OneWay}"/><Run Text="间 · 已选 "/><Run Text="{Binding ExampleBuildingASelectedRoomCount, Mode=OneWay}"/></TextBlock></StackPanel></Button>
+                                            <Button Grid.Column="0" Command="{Binding ShowExampleBuildingABuildingCommand}"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource BuildingChoiceButton}"><Style.Triggers><DataTrigger Binding="{Binding IsExampleBuildingABuildingSelected}" Value="True"><Setter Property="Background" Value="#E9F2FA"/><Setter Property="Foreground" Value="#174EC6"/></DataTrigger></Style.Triggers></Style></Button.Style><StackPanel><TextBlock Text="示例甲栋" FontSize="15" FontWeight="Normal"/><TextBlock FontSize="11" Foreground="#666"><Run Text="示例旧楼名甲 · "/><Run Text="{Binding ExampleBuildingABuildingRoomCount, Mode=OneWay}"/><Run Text="间 · 已选 "/><Run Text="{Binding ExampleBuildingASelectedRoomCount, Mode=OneWay}"/></TextBlock></StackPanel></Button>
                                             <ComboBox Grid.Column="1" Style="{StaticResource Win11PriorityComboBox}" ItemsSource="{Binding CampusAPriorityOptions}" SelectedItem="{Binding ExampleBuildingABuildingPriority, Mode=TwoWay}" ItemTemplate="{StaticResource PriorityNumberTemplate}" ToolTip="示例甲栋分配优先级" Margin="4,0,0,0"/>
                                         </Grid>
                                     </Border>
                                     <Border Style="{StaticResource BuildingChoiceGroup}" Width="278" Margin="0">
                                         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                            <Button Grid.Column="0" Command="{Binding ShowExampleBuildingBBuildingCommand}"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource BuildingChoiceButton}"><Style.Triggers><DataTrigger Binding="{Binding IsExampleBuildingBBuildingSelected}" Value="True"><Setter Property="Background" Value="#E9F2FA"/><Setter Property="Foreground" Value="#005A9E"/></DataTrigger></Style.Triggers></Style></Button.Style><StackPanel><TextBlock Text="示例乙栋" FontSize="15" FontWeight="SemiBold"/><TextBlock FontSize="11" Foreground="#666"><Run Text="示例旧楼名乙 · "/><Run Text="{Binding ExampleBuildingBBuildingRoomCount, Mode=OneWay}"/><Run Text="间 · 已选 "/><Run Text="{Binding ExampleBuildingBSelectedRoomCount, Mode=OneWay}"/></TextBlock></StackPanel></Button>
+                                            <Button Grid.Column="0" Command="{Binding ShowExampleBuildingBBuildingCommand}"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource BuildingChoiceButton}"><Style.Triggers><DataTrigger Binding="{Binding IsExampleBuildingBBuildingSelected}" Value="True"><Setter Property="Background" Value="#E9F2FA"/><Setter Property="Foreground" Value="#174EC6"/></DataTrigger></Style.Triggers></Style></Button.Style><StackPanel><TextBlock Text="示例乙栋" FontSize="15" FontWeight="Normal"/><TextBlock FontSize="11" Foreground="#666"><Run Text="示例旧楼名乙 · "/><Run Text="{Binding ExampleBuildingBBuildingRoomCount, Mode=OneWay}"/><Run Text="间 · 已选 "/><Run Text="{Binding ExampleBuildingBSelectedRoomCount, Mode=OneWay}"/></TextBlock></StackPanel></Button>
                                             <ComboBox Grid.Column="1" Style="{StaticResource Win11PriorityComboBox}" ItemsSource="{Binding CampusAPriorityOptions}" SelectedItem="{Binding ExampleBuildingBBuildingPriority, Mode=TwoWay}" ItemTemplate="{StaticResource PriorityNumberTemplate}" ToolTip="示例乙栋分配优先级" Margin="4,0,0,0"/>
                                         </Grid>
                                     </Border>
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" Visibility="{Binding IsCampusBCampusSelected, Converter={StaticResource BooleanToVisibility}}">
-                                    <StackPanel Orientation="Horizontal" Width="82" VerticalAlignment="Center" Margin="0,0,8,0"><TextBlock Text="&#xE8CB;" FontFamily="Segoe MDL2 Assets" Foreground="#0067C0" Margin="0,0,7,0" VerticalAlignment="Center"/><TextBlock Text="优先顺序" Foreground="{StaticResource TextSecondary}" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
+                                    <StackPanel Orientation="Horizontal" Width="82" VerticalAlignment="Center" Margin="0,0,8,0"><TextBlock Text="&#xE8CB;" FontFamily="Segoe MDL2 Assets" Foreground="#285FE5" Margin="0,0,7,0" VerticalAlignment="Center"/><TextBlock Text="优先顺序" Foreground="{StaticResource TextSecondary}" FontWeight="Normal" VerticalAlignment="Center"/></StackPanel>
                                     <Border Style="{StaticResource BuildingChoiceGroup}" Width="232">
                                         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                            <Button Grid.Column="0" Command="{Binding ShowBuildingACommand}"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource BuildingChoiceButton}"><Style.Triggers><DataTrigger Binding="{Binding IsBuildingASelected}" Value="True"><Setter Property="Background" Value="#E9F2FA"/><Setter Property="Foreground" Value="#005A9E"/></DataTrigger></Style.Triggers></Style></Button.Style><StackPanel><TextBlock Text="宿舍A栋" FontSize="15" FontWeight="SemiBold"/><TextBlock FontSize="11" Foreground="#666"><Run Text="双人间 · "/><Run Text="{Binding BuildingARoomCount, Mode=OneWay}"/><Run Text="间 · 已选 "/><Run Text="{Binding BuildingASelectedRoomCount, Mode=OneWay}"/></TextBlock></StackPanel></Button>
+                                            <Button Grid.Column="0" Command="{Binding ShowBuildingACommand}"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource BuildingChoiceButton}"><Style.Triggers><DataTrigger Binding="{Binding IsBuildingASelected}" Value="True"><Setter Property="Background" Value="#E9F2FA"/><Setter Property="Foreground" Value="#174EC6"/></DataTrigger></Style.Triggers></Style></Button.Style><StackPanel><TextBlock Text="宿舍A栋" FontSize="15" FontWeight="Normal"/><TextBlock FontSize="11" Foreground="#666"><Run Text="双人间 · "/><Run Text="{Binding BuildingARoomCount, Mode=OneWay}"/><Run Text="间 · 已选 "/><Run Text="{Binding BuildingASelectedRoomCount, Mode=OneWay}"/></TextBlock></StackPanel></Button>
                                             <ComboBox Grid.Column="1" Style="{StaticResource Win11PriorityComboBox}" ItemsSource="{Binding CampusBPriorityOptions}" SelectedItem="{Binding BuildingAPriority, Mode=TwoWay}" ItemTemplate="{StaticResource PriorityNumberTemplate}" ToolTip="宿舍A栋分配优先级" Margin="4,0,0,0"/>
                                         </Grid>
                                     </Border>
                                     <Border Style="{StaticResource BuildingChoiceGroup}" Width="232">
                                         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                            <Button Grid.Column="0" Command="{Binding ShowBuildingBCommand}"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource BuildingChoiceButton}"><Style.Triggers><DataTrigger Binding="{Binding IsBuildingBSelected}" Value="True"><Setter Property="Background" Value="#E9F2FA"/><Setter Property="Foreground" Value="#005A9E"/></DataTrigger></Style.Triggers></Style></Button.Style><StackPanel><TextBlock Text="宿舍B栋" FontSize="15" FontWeight="SemiBold"/><TextBlock FontSize="11" Foreground="#666"><Run Text="单人间 · "/><Run Text="{Binding BuildingBRoomCount, Mode=OneWay}"/><Run Text="间 · 已选 "/><Run Text="{Binding BuildingBSelectedRoomCount, Mode=OneWay}"/></TextBlock></StackPanel></Button>
+                                            <Button Grid.Column="0" Command="{Binding ShowBuildingBCommand}"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource BuildingChoiceButton}"><Style.Triggers><DataTrigger Binding="{Binding IsBuildingBSelected}" Value="True"><Setter Property="Background" Value="#E9F2FA"/><Setter Property="Foreground" Value="#174EC6"/></DataTrigger></Style.Triggers></Style></Button.Style><StackPanel><TextBlock Text="宿舍B栋" FontSize="15" FontWeight="Normal"/><TextBlock FontSize="11" Foreground="#666"><Run Text="单人间 · "/><Run Text="{Binding BuildingBRoomCount, Mode=OneWay}"/><Run Text="间 · 已选 "/><Run Text="{Binding BuildingBSelectedRoomCount, Mode=OneWay}"/></TextBlock></StackPanel></Button>
                                             <ComboBox Grid.Column="1" Style="{StaticResource Win11PriorityComboBox}" ItemsSource="{Binding CampusBPriorityOptions}" SelectedItem="{Binding BuildingBPriority, Mode=TwoWay}" ItemTemplate="{StaticResource PriorityNumberTemplate}" ToolTip="宿舍B栋分配优先级" Margin="4,0,0,0"/>
                                         </Grid>
                                     </Border>
                                     <Border Style="{StaticResource BuildingChoiceGroup}" Width="232" Margin="0">
                                         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                            <Button Grid.Column="0" Command="{Binding ShowBuildingCCommand}"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource BuildingChoiceButton}"><Style.Triggers><DataTrigger Binding="{Binding IsBuildingCSelected}" Value="True"><Setter Property="Background" Value="#E9F2FA"/><Setter Property="Foreground" Value="#005A9E"/></DataTrigger></Style.Triggers></Style></Button.Style><StackPanel><TextBlock Text="宿舍C栋" FontSize="15" FontWeight="SemiBold"/><TextBlock FontSize="11" Foreground="#666"><Run Text="双人间 · "/><Run Text="{Binding BuildingCRoomCount, Mode=OneWay}"/><Run Text="间 · 已选 "/><Run Text="{Binding BuildingCSelectedRoomCount, Mode=OneWay}"/></TextBlock></StackPanel></Button>
+                                            <Button Grid.Column="0" Command="{Binding ShowBuildingCCommand}"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource BuildingChoiceButton}"><Style.Triggers><DataTrigger Binding="{Binding IsBuildingCSelected}" Value="True"><Setter Property="Background" Value="#E9F2FA"/><Setter Property="Foreground" Value="#174EC6"/></DataTrigger></Style.Triggers></Style></Button.Style><StackPanel><TextBlock Text="宿舍C栋" FontSize="15" FontWeight="Normal"/><TextBlock FontSize="11" Foreground="#666"><Run Text="双人间 · "/><Run Text="{Binding BuildingCRoomCount, Mode=OneWay}"/><Run Text="间 · 已选 "/><Run Text="{Binding BuildingCSelectedRoomCount, Mode=OneWay}"/></TextBlock></StackPanel></Button>
                                             <ComboBox Grid.Column="1" Style="{StaticResource Win11PriorityComboBox}" ItemsSource="{Binding CampusBPriorityOptions}" SelectedItem="{Binding BuildingCPriority, Mode=TwoWay}" ItemTemplate="{StaticResource PriorityNumberTemplate}" ToolTip="宿舍C栋分配优先级" Margin="4,0,0,0"/>
                                         </Grid>
                                     </Border>
@@ -709,7 +840,7 @@
                             </Grid>
                             <Grid Grid.Row="3" Margin="0,7,0,7">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{Binding SelectedBuildingName, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,18,0"/>
+                                    <TextBlock Text="{Binding SelectedBuildingName, Mode=OneWay}" FontSize="17" FontWeight="Normal" VerticalAlignment="Center" Margin="0,0,18,0"/>
                                     <TextBlock Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,18,0"><Run Text="显示 "/><Run Text="{Binding VisibleBuildingRoomCount, Mode=OneWay}" FontWeight="Bold"/><Run Text=" 间"/></TextBlock>
                                     <Button Style="{StaticResource BaseButton}" Command="{Binding SelectAllBuildingRoomsCommand}" Content="全选本楼当前结果"/>
                                     <Button Style="{StaticResource BaseButton}" Command="{Binding InvertBuildingSelectionCommand}" Content="反选"/>
@@ -742,9 +873,9 @@
                                                     <Button Background="#F7F9FB" BorderBrush="#D8D8D8" BorderThickness="1" Padding="6" Margin="0,0,8,5" Click="FloorSelectButton_Click">
                                                         <Button.Template><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center"/></Border></ControlTemplate></Button.Template>
                                                         <StackPanel VerticalAlignment="Center">
-                                                            <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Center"/>
+                                                            <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="Normal" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Center"/>
                                                             <TextBlock Foreground="{StaticResource TextSecondary}" FontSize="11" HorizontalAlignment="Center"><Run Text="已选 "/><Run Text="{Binding SelectedRoomCount, Mode=OneWay}"/><Run Text="/"/><Run Text="{Binding TotalRoomCount, Mode=OneWay}"/><Run Text=" 间"/></TextBlock>
-                                                            <TextBlock Foreground="#0067C0" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Center"><Run Text="可住 "/><Run Text="{Binding SelectedCapacity, Mode=OneWay}"/><Run Text=" 人"/></TextBlock>
+                                                            <TextBlock Foreground="#285FE5" FontSize="11" FontWeight="Normal" HorizontalAlignment="Center"><Run Text="可住 "/><Run Text="{Binding SelectedCapacity, Mode=OneWay}"/><Run Text=" 人"/></TextBlock>
                                                         </StackPanel>
                                                     </Button>
                                                     <ItemsControl Grid.Column="1" ItemsSource="{Binding Rooms}" HorizontalAlignment="Stretch">
@@ -764,7 +895,7 @@
                                                                     </ToggleButton.ContextMenu>
                                                                     <Grid>
                                                                         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                                                                        <TextBlock Text="{Binding RoomNumber}" FontWeight="SemiBold" FontSize="12" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                                                        <TextBlock Text="{Binding RoomNumber}" FontWeight="Normal" FontSize="12" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                                                                     <TextBlock Grid.Row="1" Foreground="{StaticResource TextSecondary}" FontSize="10" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"><Run Text="{Binding RoomType, Mode=OneWay}"/><Run Text="/"/><Run Text="{Binding Beds, Mode=OneWay}"/></TextBlock>
                                                                         <TextBlock Text="&#xE72E;" FontFamily="Segoe MDL2 Assets" FontSize="10" Foreground="#666666" HorizontalAlignment="Right" VerticalAlignment="Top" Visibility="{Binding IsLocked, Converter={StaticResource BooleanToVisibility}}"/>
                                                                     </Grid>
@@ -781,30 +912,30 @@
                         </Grid>
                     </TabItem>
 
-                    <TabItem Header="任务与设置">
+                    <TabItem Header="任务与设置" Tag="M2,5H10 M14,5H18 M2,15H6 M10,15H18 M10,5A2,2 0 1 0 14,5A2,2 0 1 0 10,5 M6,15A2,2 0 1 0 10,15A2,2 0 1 0 6,15">
                         <Grid Margin="0,14,0,0">
                             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
                             <Grid Margin="0,0,0,14">
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="1*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="1*"/></Grid.ColumnDefinitions>
                                 <Border Grid.Column="0" Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="16">
-                                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="210"/></Grid.ColumnDefinitions>
-                                        <StackPanel><TextBlock Text="同名文件处理" FontSize="15" FontWeight="SemiBold"/><TextBlock Text="对签到表、座位牌和学员手册统一生效" Foreground="{StaticResource TextSecondary}" FontSize="11" Margin="0,4,0,0"/></StackPanel>
+                                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="166"/></Grid.ColumnDefinitions>
+                                        <StackPanel><TextBlock Text="同名文件处理" FontSize="15" FontWeight="Normal"/><TextBlock Text="对签到表、座位牌和学员手册统一生效" TextWrapping="Wrap" Foreground="{StaticResource TextSecondary}" FontSize="11" Margin="0,4,0,0"/></StackPanel>
                                         <ComboBox Grid.Column="1" Style="{StaticResource Win11ComboBox}" ItemsSource="{Binding OutputPolicyOptions}" SelectedItem="{Binding SelectedOutputPolicyOption}" DisplayMemberPath="DisplayName" ToolTip="自动编号保留旧文件；归档旧版保存到历史版本文件夹；覆盖执行安全替换"/>
                                     </Grid>
                                 </Border>
                                 <Border Grid.Column="2" Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="16">
                                     <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                        <StackPanel><TextBlock Text="远程显示兼容" FontSize="15" FontWeight="SemiBold"/><TextBlock Text="{Binding RenderingModeText}" Foreground="{StaticResource TextSecondary}" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap"/></StackPanel>
+                                        <StackPanel><TextBlock Text="远程显示兼容" FontSize="15" FontWeight="Normal"/><TextBlock Text="{Binding RenderingModeText}" Foreground="{StaticResource TextSecondary}" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap"/></StackPanel>
                                         <CheckBox Grid.Column="1" IsChecked="{Binding UseSoftwareRendering}" ToolTip="远程软件看不到画面时启用"/>
                                     </Grid>
                                 </Border>
                                 <Border Grid.Column="4" Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="16">
-                                    <StackPanel><TextBlock Text="文件与日志" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,8"/><StackPanel Orientation="Horizontal"><Button Style="{StaticResource BaseButton}" Command="{Binding OpenOutputDirectoryCommand}" Content="成品目录"/><Button Style="{StaticResource BaseButton}" Command="{Binding OpenLogsCommand}" Content="日志目录"/><Button Style="{StaticResource BaseButton}" Command="{Binding RefreshHistoryCommand}" Content="刷新" Margin="0"/></StackPanel></StackPanel>
+                                    <StackPanel><TextBlock Text="文件与日志" FontSize="15" FontWeight="Normal" Margin="0,0,0,8"/><StackPanel Orientation="Horizontal"><Button Style="{StaticResource BaseButton}" Command="{Binding OpenOutputDirectoryCommand}" Content="成品目录"/><Button Style="{StaticResource BaseButton}" Command="{Binding OpenLogsCommand}" Content="日志目录"/><Button Style="{StaticResource BaseButton}" Command="{Binding RefreshHistoryCommand}" Content="刷新" Margin="0"/></StackPanel></StackPanel>
                                 </Border>
                             </Grid>
                             <Border Grid.Row="1" Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="14">
                                 <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-                                    <Grid Margin="2,0,2,10"><TextBlock Text="全部任务历史" FontSize="16" FontWeight="SemiBold"/><TextBlock Text="签到表、座位牌和学员手册" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}"/></Grid>
+                                    <Grid Margin="2,0,2,10"><TextBlock Text="全部任务历史" FontSize="16" FontWeight="Normal"/><TextBlock Text="签到表、座位牌和学员手册" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}"/></Grid>
                                     <DataGrid Grid.Row="1" ItemsSource="{Binding History}" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeaderWidth="0">
                                         <DataGrid.Columns>
                                             <DataGridTextColumn Header="开始时间" Binding="{Binding StartTime, StringFormat=yyyy-MM-dd HH:mm:ss}" Width="150"/>
@@ -820,11 +951,15 @@
                             </Border>
                         </Grid>
                     </TabItem>
-                </TabControl>
-            </Grid>
-
-            <Border Grid.Row="2" Background="#FAFAFA" BorderBrush="#E2E2E2" BorderThickness="0,1,0,0" Padding="18,0">
-                <Grid><TextBlock Text="{Binding StatusText, Mode=OneWay}" VerticalAlignment="Center" Foreground="#4A4A4A" TextTrimming="CharacterEllipsis"/><TextBlock Text="离线模式" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="#777"/></Grid>
+            </TabControl>
+            <Border Grid.Row="2" Background="White" BorderBrush="#E4E8EF" BorderThickness="0,1,0,0" Padding="22,0">
+                <DockPanel>
+                    <StackPanel Orientation="Horizontal" Width="176" VerticalAlignment="Center">
+                        <Path Stroke="#576B89" StrokeThickness="1.4" Width="17" Height="16" Data="M1,2H15V12H1Z M8,12V15 M4,15H12"/>
+                        <TextBlock Text="离线模式" Margin="8,0,0,0" Foreground="#55647C"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding StatusText, Mode=OneWay}" ToolTip="{Binding StatusText}" VerticalAlignment="Center" Foreground="#50627A" TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
             </Border>
         </Grid>
     </Border>

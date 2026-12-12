@@ -3,23 +3,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              FontFamily="Microsoft YaHei UI">
     <UserControl.Resources>
-        <BooleanToVisibilityConverter x:Key="BooleanToVisibility"/>
-        <SolidColorBrush x:Key="SeatTextSecondary" Color="#616161"/>
-        <SolidColorBrush x:Key="SeatStroke" Color="#E5E5E5"/>
-        <Style x:Key="SeatButton" TargetType="Button">
-            <Setter Property="Height" Value="36"/>
-            <Setter Property="Padding" Value="14,0"/>
-            <Setter Property="Margin" Value="0,0,8,0"/>
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderBrush" Value="#D0D0D0"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Cursor" Value="Hand"/>
-        </Style>
-        <Style x:Key="SeatPrimaryButton" TargetType="Button" BasedOn="{StaticResource SeatButton}">
-            <Setter Property="Background" Value="#0067C0"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="BorderBrush" Value="#0067C0"/>
-        </Style>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="WorkspaceButtons.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibility"/>
+            <SolidColorBrush x:Key="SeatTextSecondary" Color="#61728D"/>
+            <SolidColorBrush x:Key="SeatStroke" Color="#E1E7F0"/>
+        </ResourceDictionary>
     </UserControl.Resources>
 
     <Grid Margin="0,18,0,0">
@@ -37,19 +28,19 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <Border Width="40" Height="40" CornerRadius="7" Background="#F3EAF8">
-                    <TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" Foreground="#7A3E9D" FontSize="17" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Path Data="M2,16L6,4H15L18,16H2 M15,4L12,16 M7,10H10" Stroke="#7548CD" StrokeThickness="1.6" Width="20" Height="20" Margin="0" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                 </Border>
                 <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
-                    <TextBlock Text="{Binding SignInFileName, Mode=OneWay}" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding SignInFileName, Mode=OneWay}" FontWeight="Normal" FontSize="15" TextTrimming="CharacterEllipsis"/>
                     <TextBlock Foreground="{StaticResource SeatTextSecondary}" Margin="0,4,0,0">
-                        <Run Text="共 "/><Run Text="{Binding PeopleCount, Mode=OneWay}" FontWeight="Bold" Foreground="#0067C0"/><Run Text=" 人 · 学员 "/><Run Text="{Binding StudentCount, Mode=OneWay}"/><Run Text=" · 工作人员 "/><Run Text="{Binding StaffCount, Mode=OneWay}"/>
+                        <Run Text="共 "/><Run Text="{Binding PeopleCount, Mode=OneWay}" FontWeight="Bold" Foreground="#285FE5"/><Run Text=" 人 · 学员 "/><Run Text="{Binding StudentCount, Mode=OneWay}"/><Run Text=" · 工作人员 "/><Run Text="{Binding StaffCount, Mode=OneWay}"/>
                     </TextBlock>
                 </StackPanel>
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Style="{StaticResource SeatButton}" Command="{Binding ClearSignInCommand}" ToolTip="清除签到表">
+                    <Button Style="{StaticResource BaseButton}" Command="{Binding ClearSignInCommand}" ToolTip="清除签到表">
                         <TextBlock Text="&#xE894;" FontFamily="Segoe MDL2 Assets"/>
                     </Button>
-                    <Button Style="{StaticResource SeatPrimaryButton}" Command="{Binding BrowseSignInCommand}" Margin="0">
+                    <Button Style="{StaticResource PrimaryButton}" Command="{Binding BrowseSignInCommand}" Margin="0">
                         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8E5;" FontFamily="Segoe MDL2 Assets" Margin="0,0,8,0"/><TextBlock Text="选择签到表"/></StackPanel>
                     </Button>
                 </StackPanel>
@@ -66,13 +57,13 @@
             <Border Background="White" BorderBrush="{StaticResource SeatStroke}" BorderThickness="1" CornerRadius="8" Padding="16">
                 <Grid>
                     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-                    <TextBlock Text="座位牌人员预览" FontSize="16" FontWeight="SemiBold" Margin="2,0,0,12"/>
+                    <TextBlock Text="座位牌人员预览" FontSize="16" FontWeight="Normal" Margin="2,0,0,12"/>
                     <DataGrid Grid.Row="1" ItemsSource="{Binding People}" AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeaderWidth="0">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="学号 / 身份" Binding="{Binding StudentNo, Mode=OneWay}" Width="90" IsReadOnly="True"/>
                             <DataGridTextColumn Header="姓名" Binding="{Binding Name, Mode=OneWay}" Width="105" IsReadOnly="True"/>
                             <DataGridTextColumn Header="性别" Binding="{Binding Gender, Mode=OneWay}" Width="58" IsReadOnly="True"/>
-                            <DataGridTextColumn Header="单位" Binding="{Binding Position, Mode=OneWay}" Width="*" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="单位" Binding="{Binding Position, Mode=OneWay}" Width="*" MinWidth="96" IsReadOnly="True"/>
                             <DataGridTextColumn Header="房号" Binding="{Binding RoomNo, Mode=OneWay}" Width="78" IsReadOnly="True"/>
                         </DataGrid.Columns>
                     </DataGrid>
@@ -82,29 +73,29 @@
             <Border Grid.Column="2" Background="White" BorderBrush="{StaticResource SeatStroke}" BorderThickness="1" CornerRadius="8" Padding="18">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel>
-                        <TextBlock Text="输出信息" FontSize="16" FontWeight="SemiBold"/>
+                        <TextBlock Text="输出信息" FontSize="16" FontWeight="Normal"/>
                         <Grid Margin="0,15,0,0">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="86"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                             <TextBlock Text="模板版本" Foreground="{StaticResource SeatTextSecondary}"/>
-                            <TextBlock Grid.Column="1" Text="{Binding TemplateVersion}" FontWeight="SemiBold"/>
+                            <TextBlock Grid.Column="1" Text="{Binding TemplateVersion}" FontWeight="Normal"/>
                         </Grid>
                         <Grid Margin="0,11,0,0">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="86"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                             <TextBlock Text="座位牌数量" Foreground="{StaticResource SeatTextSecondary}"/>
-                            <TextBlock Grid.Column="1" Text="{Binding PeopleCount}" FontWeight="SemiBold"/>
+                            <TextBlock Grid.Column="1" Text="{Binding PeopleCount}" FontWeight="Normal"/>
                         </Grid>
                         <TextBlock Text="输出文件" Foreground="{StaticResource SeatTextSecondary}" Margin="0,17,0,5"/>
-                        <TextBlock Text="{Binding OutputFileNamePreview}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding OutputFileNamePreview}" FontWeight="Normal" TextWrapping="Wrap"/>
 
                         <Border Height="1" Background="{StaticResource SeatStroke}" Margin="0,20,0,16"/>
-                        <TextBlock Text="最近生成" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,9"/>
+                        <TextBlock Text="最近生成" FontSize="15" FontWeight="Normal" Margin="0,0,0,9"/>
                         <ItemsControl ItemsSource="{Binding History}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <Grid Margin="0,0,0,9">
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <TextBlock Text="{Binding StartTime, StringFormat={}{0:MM-dd HH:mm}}" Foreground="{StaticResource SeatTextSecondary}"/>
-                                        <TextBlock Grid.Column="1" Text="{Binding Status}" FontWeight="SemiBold"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Status}" FontWeight="Normal"/>
                                     </Grid>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
@@ -117,11 +108,11 @@
         <Border Grid.Row="2" Background="White" BorderBrush="{StaticResource SeatStroke}" BorderThickness="1" CornerRadius="8" Padding="14">
             <Grid>
                 <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="{Binding StatusText}" Foreground="#0067C0"/>
+                    <TextBlock Text="{Binding StatusText}" Foreground="#285FE5"/>
                     <TextBlock Text="{Binding LastOutputFile}" Foreground="{StaticResource SeatTextSecondary}" FontSize="11" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
                 </StackPanel>
-                <Button HorizontalAlignment="Right" VerticalAlignment="Center" Width="156" Style="{StaticResource SeatPrimaryButton}" Command="{Binding GenerateCommand}" Margin="0">
-                    <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" Margin="0,0,8,0"/><TextBlock Text="生成座位牌"/></StackPanel>
+                <Button HorizontalAlignment="Right" VerticalAlignment="Center" Width="156" Style="{StaticResource PrimaryButton}" Command="{Binding GenerateCommand}" Margin="0">
+                    <StackPanel Orientation="Horizontal"><Path Data="M2,16L6,4H15L18,16H2 M15,4L12,16 M7,10H10" Stroke="White" StrokeThickness="1.6" Width="20" Height="20" Margin="0,0,6,0" VerticalAlignment="Center" HorizontalAlignment="Center"/><TextBlock Text="生成座位牌"/></StackPanel>
                 </Button>
             </Grid>
         </Border>
@@ -129,10 +120,10 @@
         <Grid Grid.RowSpan="3" Background="#CCFFFFFF" Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibility}}">
             <Border Width="300" Background="White" BorderBrush="#D8D8D8" BorderThickness="1" CornerRadius="8" Padding="24" HorizontalAlignment="Center" VerticalAlignment="Center">
                 <StackPanel>
-                    <TextBlock Text="{Binding BusyText}" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding BusyText}" FontSize="15" FontWeight="Normal" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
                     <ProgressBar Minimum="0" Maximum="100" Value="{Binding ProgressValue, Mode=OneWay}" Height="4" Margin="0,18,0,0"/>
-                    <TextBlock Text="{Binding ProgressValue, StringFormat={}{0:0}%}" Foreground="#0067C0" FontSize="11" HorizontalAlignment="Center" Margin="0,7,0,8"/>
-                    <Button Style="{StaticResource SeatButton}" Command="{Binding CancelCommand}" Content="取消生成" HorizontalAlignment="Center" Margin="0"/>
+                    <TextBlock Text="{Binding ProgressValue, StringFormat={}{0:0}%}" Foreground="#285FE5" FontSize="11" HorizontalAlignment="Center" Margin="0,7,0,8"/>
+                    <Button Style="{StaticResource BaseButton}" Command="{Binding CancelCommand}" Content="取消生成" HorizontalAlignment="Center" Margin="0"/>
                 </StackPanel>
             </Border>
         </Grid>
