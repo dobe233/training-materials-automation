@@ -3,9 +3,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         xmlns:views="clr-namespace:ExcelTemplateAutomationTool.UI.Views"
-        Title="手册自动化" Width="1600" Height="900" MinWidth="1280" MinHeight="720"
+        Title="培训班务工作台" Width="1340" Height="820" MinWidth="1280" MinHeight="720"
         WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize"
-        Background="#F3F3F3" FontFamily="Microsoft YaHei UI" UseLayoutRounding="True" SnapsToDevicePixels="True">
+        Background="#F2F4F7" FontFamily="Microsoft YaHei UI" UseLayoutRounding="True" SnapsToDevicePixels="True">
     <shell:WindowChrome.WindowChrome>
         <shell:WindowChrome CaptionHeight="48" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="8"/>
     </shell:WindowChrome.WindowChrome>
@@ -159,11 +159,17 @@
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="0"/>
         </Style>
+        <Style x:Key="MaterialStatus" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#695839"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Style.Triggers><DataTrigger Binding="{Binding Text, RelativeSource={RelativeSource Self}}" Value="已生成"><Setter Property="Foreground" Value="#196342"/><Setter Property="FontWeight" Value="SemiBold"/></DataTrigger></Style.Triggers>
+        </Style>
         <Style x:Key="TitleButton" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
             <Setter Property="Width" Value="46"/><Setter Property="Height" Value="48"/><Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="0"/><Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="10"/>
             <Setter Property="shell:WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
-            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="B" Background="{TemplateBinding Background}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="#E8E8E8"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.7"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="B" Background="{TemplateBinding Background}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="#354C6B"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.7"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
         </Style>
         <Style x:Key="CloseButton" TargetType="Button" BasedOn="{StaticResource TitleButton}">
             <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#C42B1C"/><Setter Property="Foreground" Value="White"/></Trigger></Style.Triggers>
@@ -189,11 +195,11 @@
             <Setter Property="Foreground" Value="#5C5C5C"/><Setter Property="FontSize" Value="14"/><Setter Property="Padding" Value="16,9"/>
             <Setter Property="Margin" Value="0,0,4,0"/><Setter Property="Template"><Setter.Value>
                 <ControlTemplate TargetType="TabItem">
-                    <Border x:Name="TabBorder" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                    <Border x:Name="TabBorder" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,2" Padding="{TemplateBinding Padding}">
                         <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsSelected" Value="True"><Setter TargetName="TabBorder" Property="Background" Value="#E9F2FA"/><Setter Property="Foreground" Value="#005A9E"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
+                        <Trigger Property="IsSelected" Value="True"><Setter TargetName="TabBorder" Property="BorderBrush" Value="#214885"/><Setter Property="Foreground" Value="#005A9E"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
                         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="TabBorder" Property="Background" Value="#ECECEC"/></Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -320,98 +326,144 @@
         </Style>
     </Window.Resources>
 
-    <Border Background="#F3F3F3" BorderBrush="#D8D8D8" BorderThickness="1" CornerRadius="8">
+    <Border Background="#F2F4F7" BorderBrush="#D8D8D8" BorderThickness="1" CornerRadius="8">
         <Grid>
             <Grid.RowDefinitions><RowDefinition Height="48"/><RowDefinition Height="*"/><RowDefinition Height="44"/></Grid.RowDefinitions>
 
-            <Grid Grid.Row="0" Background="#F3F3F3" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+            <Grid Grid.Row="0" Background="#1C314D" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="18,0,0,0">
                     <Border Width="24" Height="24" CornerRadius="5" Background="#0067C0" Margin="0,0,10,0">
                         <TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12"/>
                     </Border>
-                    <TextBlock Text="手册自动化" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{StaticResource TextPrimary}"/>
+                    <TextBlock Text="培训班务工作台" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="White"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Style="{StaticResource TitleButton}" FontFamily="Microsoft YaHei UI" FontSize="12" Width="90" Command="{Binding OpenDebugCommand}" Content="模板调试" ToolTip="打开文件修改调试画面"/>
                     <Button Style="{StaticResource TitleButton}" Content="&#xE921;" Click="MinimizeButton_Click" ToolTip="最小化"/>
                     <Button Style="{StaticResource TitleButton}" Content="&#xE922;" Click="MaximizeButton_Click" ToolTip="最大化"/>
                     <Button Style="{StaticResource CloseButton}" Content="&#xE8BB;" Click="CloseButton_Click" ToolTip="关闭"/>
                 </StackPanel>
             </Grid>
 
-            <Grid Grid.Row="1" Margin="28,12,28,18">
-                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-                <Grid Grid.Row="0" Margin="0,0,0,18">
-                    <StackPanel>
-                        <TextBlock Text="办公文档自动化工作台" FontSize="26" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}"/>
-                        <TextBlock Text="生成签到表、座位牌与学员手册，管理住宿信息" Foreground="{StaticResource TextSecondary}" Margin="0,5,0,0"/>
-                    </StackPanel>
-                    <Button HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource BaseButton}" Command="{Binding OpenDebugCommand}" ToolTip="打开文件修改调试画面">
-                        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="14" Margin="0,0,8,0"/><TextBlock Text="调试"/></StackPanel>
-                    </Button>
-                </Grid>
-
-                <TabControl Grid.Row="1" SelectedIndex="{Binding SelectedWorkspaceTabIndex, Mode=TwoWay}">
-                    <TabItem Header="1 资料准备">
-                        <Grid Margin="0,18,0,0">
-                            <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                            <Grid>
-                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                <Border Grid.Column="0" Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="24">
-                                    <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                                        <Border Width="48" Height="48" CornerRadius="8" Background="#E9F2FA" HorizontalAlignment="Left"><TextBlock Text="&#xE8E5;" FontFamily="Segoe MDL2 Assets" Foreground="#0067C0" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                                        <StackPanel Grid.Row="1" Margin="0,22,0,18">
-                                            <TextBlock Text="人员名单" FontSize="18" FontWeight="SemiBold"/>
-                                            <TextBlock Text="{Binding PersonnelFileName, Mode=OneWay}" Foreground="{StaticResource TextSecondary}" Margin="0,8,0,0" TextTrimming="CharacterEllipsis"/>
-                                            <TextBlock Text="{Binding PersonnelPreparationStatus, Mode=OneWay}" Foreground="#0067C0" FontSize="12" Margin="0,6,0,0"/>
-                                            <ProgressBar IsIndeterminate="True" Height="4" Margin="0,14,0,0" Visibility="{Binding IsImportingPersonnel, Converter={StaticResource BooleanToVisibility}}"/>
-                                        </StackPanel>
-                                        <Button Grid.Row="2" Style="{StaticResource PrimaryButton}" Command="{Binding BrowsePersonnelCommand}" Content="选择人员名单" HorizontalAlignment="Left" Margin="0"/>
-                                    </Grid>
-                                </Border>
-                                <Border Grid.Column="2" Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="24">
-                                    <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                                        <Border Width="48" Height="48" CornerRadius="8" Background="#EDF6ED" HorizontalAlignment="Left"><TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" Foreground="#0F7B0F" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                                        <StackPanel Grid.Row="1" Margin="0,22,0,18">
-                                            <TextBlock Text="课程表" FontSize="18" FontWeight="SemiBold"/>
-                                            <TextBlock Text="{Binding Manual.CourseFileName, Mode=OneWay}" Foreground="{StaticResource TextSecondary}" Margin="0,8,0,0" TextTrimming="CharacterEllipsis"/>
-                                            <TextBlock Text="{Binding CoursePreparationStatus, Mode=OneWay}" Foreground="#0067C0" FontSize="12" Margin="0,6,0,0"/>
-                                            <ProgressBar IsIndeterminate="True" Height="4" Margin="0,14,0,0" Visibility="{Binding Manual.IsImporting, Converter={StaticResource BooleanToVisibility}}"/>
-                                        </StackPanel>
-                                        <Button Grid.Row="2" Style="{StaticResource PrimaryButton}" Command="{Binding Manual.BrowseCourseCommand}" Content="选择课程表" HorizontalAlignment="Left" Margin="0"/>
-                                    </Grid>
-                                </Border>
-                                <Border Grid.Column="4" Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="24">
-                                    <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                                        <Border Width="48" Height="48" CornerRadius="8" Background="#F3EAF8" HorizontalAlignment="Left"><TextBlock Text="&#xE707;" FontFamily="Segoe MDL2 Assets" Foreground="#7A3E9D" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                                        <StackPanel Grid.Row="1" Margin="0,22,0,18">
-                                            <TextBlock Text="培训校区" FontSize="18" FontWeight="SemiBold"/>
-                                            <TextBlock Text="{Binding CampusPreparationStatus, Mode=OneWay}" Foreground="#0067C0" FontSize="12" Margin="0,8,0,0"/>
-                                        </StackPanel>
-                                        <Border Grid.Row="2" Background="#F7F7F7" BorderBrush="#E1E1E1" BorderThickness="1" CornerRadius="8" Padding="3">
+            <Grid Grid.Row="1" Margin="20,10,20,10">
+                <TabControl SelectedIndex="{Binding SelectedWorkspaceTabIndex, Mode=TwoWay}">
+                    <TabItem Header="1 开班准备">
+                        <Grid Margin="0,10,0,0" TextElement.Foreground="#1F2E40" TextElement.FontWeight="Normal">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="43*"/><ColumnDefinition Width="57*"/></Grid.ColumnDefinitions>
+                            <Border Background="White" Padding="26,22,26,18">
+                                <Grid>
+                                    <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                        <StackPanel>
+                                            <TextBlock Text="本期资料" FontSize="21" FontWeight="SemiBold" Foreground="#192E48" Margin="0,0,0,6"/>
+                                            <Border BorderBrush="#E1E6EC" BorderThickness="0,0,0,1" Padding="0,14">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                    <StackPanel Margin="0,0,12,0" VerticalAlignment="Center">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock Text="名单" FontWeight="SemiBold" FontSize="15"/>
+                                                            <TextBlock Text="{Binding PersonnelPreparationStatus}" Foreground="#31604D" Margin="16,2,0,0"/>
+                                                        </StackPanel>
+                                                        <TextBlock Text="{Binding PersonnelFileName, Mode=OneWay}" Margin="0,4,0,0" Foreground="#57667B" TextTrimming="CharacterEllipsis" ToolTip="{Binding PersonnelFileName}"/>
+                                                    </StackPanel>
+                                                    <Button Grid.Column="1" Command="{Binding BrowsePersonnelCommand}" Style="{StaticResource BaseButton}" Margin="0" Content="选择名单" Width="105"/>
+                                                </Grid>
+                                            </Border>
+                                            <Border BorderBrush="#E1E6EC" BorderThickness="0,0,0,1" Padding="0,14">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                    <StackPanel Margin="0,0,12,0" VerticalAlignment="Center">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock Text="课表" FontWeight="SemiBold" FontSize="15"/>
+                                                            <TextBlock Text="{Binding CoursePreparationStatus}" Foreground="#31604D" Margin="16,2,0,0"/>
+                                                        </StackPanel>
+                                                        <TextBlock Text="{Binding Manual.CourseFileName, Mode=OneWay}" Margin="0,4,0,0" Foreground="#57667B" TextTrimming="CharacterEllipsis" ToolTip="{Binding Manual.CourseFileName}"/>
+                                                    </StackPanel>
+                                                    <Button Grid.Column="1" Command="{Binding Manual.BrowseCourseCommand}" Style="{StaticResource BaseButton}" Margin="0" Content="选择课表" Width="105"/>
+                                                </Grid>
+                                            </Border>
+                                            <DockPanel Margin="0,15,0,22">
+                                                <TextBlock Text="培训校区" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center"/>
+                                                <Border HorizontalAlignment="Right" Width="246" Background="#EDF0F4" Padding="3" CornerRadius="4">
                                             <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="1"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                                                 <Button Grid.Column="0" Command="{Binding ShowCampusACampusCommand}" Content="示例甲校区"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource Win11SegmentButton}"><Style.Triggers><DataTrigger Binding="{Binding IsCampusACampusSelected}" Value="True"><Setter Property="Background" Value="#0067C0"/><Setter Property="Foreground" Value="White"/></DataTrigger></Style.Triggers></Style></Button.Style></Button>
                                                 <Border Grid.Column="1" Background="#E1E1E1" Margin="0,6"/>
                                                 <Button Grid.Column="2" Command="{Binding ShowCampusBCampusCommand}" Content="示例乙校区"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource Win11SegmentButton}"><Style.Triggers><DataTrigger Binding="{Binding IsCampusBCampusSelected}" Value="True"><Setter Property="Background" Value="#0067C0"/><Setter Property="Foreground" Value="White"/></DataTrigger></Style.Triggers></Style></Button.Style></Button>
                                             </Grid>
-                                        </Border>
-                                    </Grid>
-                                </Border>
-                            </Grid>
-                            <Border Grid.Row="1" Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="18" Margin="0,16,0,0">
-                                <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <UniformGrid Rows="1" Columns="4" Margin="0,0,24,0">
-                                        <StackPanel><TextBlock Text="1 资料" FontWeight="SemiBold"/><TextBlock Text="{Binding PersonnelPreparationStatus}" Foreground="{StaticResource TextSecondary}" FontSize="11"/></StackPanel>
-                                        <StackPanel><TextBlock Text="2 签到表" FontWeight="SemiBold"/><TextBlock Text="{Binding SignInWorkflowStatus}" Foreground="{StaticResource TextSecondary}" FontSize="11"/></StackPanel>
-                                        <StackPanel><TextBlock Text="3 学员手册" FontWeight="SemiBold"/><TextBlock Text="{Binding ManualWorkflowStatus}" Foreground="{StaticResource TextSecondary}" FontSize="11"/></StackPanel>
-                                        <StackPanel><TextBlock Text="4 座位牌" FontWeight="SemiBold"/><TextBlock Text="{Binding SeatCardWorkflowStatus}" Foreground="{StaticResource TextSecondary}" FontSize="11"/></StackPanel>
-                                    </UniformGrid>
-                                    <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" Command="{Binding ContinueToSignInCommand}" Content="进入第2步" Width="132" Margin="0"/>
+                                                </Border>
+                                            </DockPanel>
+                                            <TextBlock Text="材料进度" FontWeight="SemiBold" FontSize="18" Foreground="#192E48" Margin="0,0,0,6"/>
+                                            <Grid Margin="0,9">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                <TextBlock Text="签到表" FontSize="14"/>
+                                                <TextBlock Grid.Column="1" Text="按日期和时段排版" Foreground="#5C6879" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="2" Text="{Binding SignInWorkflowStatus}" Style="{StaticResource MaterialStatus}"/>
+                                            </Grid>
+                                            <Grid Margin="0,9">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                <TextBlock Text="学员手册" FontSize="14"/>
+                                                <TextBlock Grid.Column="1" Text="套用本期名单和课表" Foreground="#5C6879" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="2" Text="{Binding ManualWorkflowStatus}" Style="{StaticResource MaterialStatus}"/>
+                                            </Grid>
+                                            <Grid Margin="0,9">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                <TextBlock Text="三角座位牌" FontSize="14"/>
+                                                <TextBlock Grid.Column="1" Text="按出席名单批量排版" Foreground="#5C6879" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="2" Text="{Binding SeatCardWorkflowStatus}" Style="{StaticResource MaterialStatus}"/>
+                                            </Grid>
+                                        </StackPanel>
+                                    </ScrollViewer>
+                                    <Button Grid.Row="1" Style="{StaticResource PrimaryButton}" Height="42" Margin="0,14,0,0" Command="{Binding ContinueToSignInCommand}" Content="核对名单并制作签到表" FontSize="15" Background="#214885" BorderBrush="#214885" ToolTip="先导入名单、课表并确认校区" ToolTipService.ShowOnDisabled="True"/>
+                                </Grid>
+                            </Border>
+                            <Border Grid.Column="1" Padding="32,17,32,24" Background="#DFE5EC">
+                                <Grid>
+                                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                                    <DockPanel Margin="0,0,0,14">
+                                        <TextBlock Text="课表预览" Foreground="#334762" FontWeight="SemiBold" FontSize="14"/>
+                                        <TextBlock Text="{Binding CoursePreparationStatus}" HorizontalAlignment="Right" Foreground="#465972"/>
+                                    </DockPanel>
+                                    <Border Grid.Row="1" Background="White" Padding="30" BorderBrush="#D0D7E0" BorderThickness="1">
+                                        <Grid>
+                                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                                            <TextBlock Text="{Binding EffectiveTrainingTitle}" TextWrapping="Wrap" HorizontalAlignment="Center" FontSize="16" Foreground="#3F536E"/>
+                                            <TextBlock Grid.Row="1" Text="课程安排表" FontFamily="SimSun" FontSize="27" FontWeight="Bold" Foreground="#172D48" Margin="0,9,0,25" HorizontalAlignment="Center"/>
+                                            <Border Grid.Row="2" BorderBrush="#2C405B" BorderThickness="0,2,0,1" Padding="8,11">
+                                                <Grid TextElement.FontWeight="SemiBold" TextElement.Foreground="#203851">
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition Width="80"/><ColumnDefinition Width="*"/><ColumnDefinition Width="112"/></Grid.ColumnDefinitions>
+                                                    <TextBlock Text="日期"/><TextBlock Grid.Column="1" Text="时段"/><TextBlock Grid.Column="2" Text="课程内容"/><TextBlock Grid.Column="3" Text="授课单位"/>
+                                                </Grid>
+                                            </Border>
+                                            <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                                <ItemsControl ItemsSource="{Binding Manual.Sessions}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Border BorderBrush="#D7DFE9" BorderThickness="0,0,0,1" Padding="8,14">
+                                                                <Grid TextElement.FontSize="14">
+                                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition Width="80"/><ColumnDefinition Width="*"/><ColumnDefinition Width="112"/></Grid.ColumnDefinitions>
+                                                                    <TextBlock Text="{Binding DateText}" TextWrapping="Wrap"/>
+                                                                    <TextBlock Grid.Column="1" Text="{Binding PeriodText}"/>
+                                                                    <TextBlock Grid.Column="2" Text="{Binding CourseName}" Margin="0,0,10,0" TextWrapping="Wrap"/>
+                                                                    <TextBlock Grid.Column="3" Text="{Binding TeachingUnit}" TextWrapping="Wrap"/>
+                                                                </Grid>
+                                                            </Border>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </ScrollViewer>
+                                            <TextBlock Grid.Row="3" Text="选择课表后，在这里核对日期、时段和课程。" Foreground="#657388" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="15">
+                                                <TextBlock.Style><Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers><DataTrigger Binding="{Binding Manual.CourseCount}" Value="0"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+                                                </Style></TextBlock.Style>
+                                            </TextBlock>
+                                        </Grid>
+                                    </Border>
                                 </Grid>
                             </Border>
                         </Grid>
                     </TabItem>
-
                     <TabItem Header="2 生成签到表">
                         <Grid Margin="0,18,0,0">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="2.1*"/><ColumnDefinition Width="20"/><ColumnDefinition Width="1*"/></Grid.ColumnDefinitions>
