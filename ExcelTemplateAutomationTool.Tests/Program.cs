@@ -20,6 +20,7 @@ namespace ExcelTemplateAutomationTool.Tests
             Test("RoomAllocation_UsesPriorityThenHighFloor", RoomAllocation_UsesPriorityThenHighFloor),
             Test("RoomAllocation_IgnoresLockedRooms", RoomAllocation_IgnoresLockedRooms),
             Test("RoomAllocation_RejectsInsufficientCapacity", RoomAllocation_RejectsInsufficientCapacity),
+            Test("RoomAllocation_RecheckAfterAddingRoom", () => RunRoomDemo(TextWriter.Null)),
             Test("RoomAllocation_RejectsUnknownGender", RoomAllocation_RejectsUnknownGender),
             Test("RoomAllocation_RejectsMixedCampuses", RoomAllocation_RejectsMixedCampuses),
             Test("PersonnelMapping_UsesConfigurableAliases", PersonnelMapping_UsesConfigurableAliases),
@@ -53,6 +54,19 @@ namespace ExcelTemplateAutomationTool.Tests
 
         private static int Main(string[] args)
         {
+            if (args.Length == 1 && args[0] == "--room-demo")
+            {
+                try
+                {
+                    RunRoomDemo(Console.Out);
+                    return 0;
+                }
+                catch (Exception ex)
+                {
+                    Console.Error.WriteLine("FAIL " + ex.Message);
+                    return 1;
+                }
+            }
             if (args.Length > 0 && string.Equals(args[0], "--course-regression", StringComparison.OrdinalIgnoreCase))
             {
                 return RunCourseRegression(args.Skip(1));
@@ -247,6 +261,46 @@ namespace ExcelTemplateAutomationTool.Tests
                     Student("3", "丙", "男", "Double")
                 },
                 new[] { DoubleRoom("1601", 16, 1) }), "可用房间不足");
+        }
+
+        private static void RunRoomDemo(TextWriter log)
+        {
+            var people = Enumerable.Range(1, 6)
+                .Select(i => Student("P" + i, "学员" + i, i <= 3 ? "女" : "男", "Double"))
+                .ToArray();
+            var rooms = Enumerable.Range(1, 4).Select(i => DoubleRoom("30" + i, 3, i)).ToList();
+            rooms.Single(r => r.RoomNumber == "304").IsLocked = true;
+            var available = rooms.Where(r => !r.IsLocked).ToList();
+            Equal(people.Length, available.Sum(r => r.Capacity), "案例要求可用床位数等于人数");
+            log.WriteLine("虚构案例：{0} 人，{1} 间可用双人房，304 停用。", people.Length, available.Count);
+            try
+            {
+                Allocate(people, rooms);
+                throw new InvalidOperationException("房间不足时不应生成分配结果");
+            }
+            catch (InvalidDataException ex)
+            {
+                if (!ex.Message.Contains("需要 4 间双人房") || !ex.Message.Contains("当前只有 3 间")) throw;
+                log.WriteLine("初核暂停：" + ex.Message);
+            }
+
+            log.WriteLine("模拟人工确认：增补 305，304 仍停用。");
+            rooms.Add(DoubleRoom("305", 3, 5));
+            var result = Allocate(people, rooms);
+            var assignments = result.Assignments;
+            Equal(true, people.Select(p => p.Key).OrderBy(k => k)
+                .SequenceEqual(assignments.Select(a => a.StudentKey).OrderBy(k => k)), "名单有遗漏或重复");
+            Equal(true, rooms.Where(r => !r.IsLocked).Select(r => r.RoomNumber).OrderBy(n => n)
+                .SequenceEqual(assignments.Select(a => a.RoomNumber).Distinct().OrderBy(n => n)), "分配房号与可用房间不符");
+            Equal(4, result.UsedRoomCount, "用房数不符");
+            Equal(2, result.EmptyBedCount, "余床数不符");
+            foreach (var room in assignments.GroupBy(a => a.RoomNumber).OrderBy(g => g.Key))
+            {
+                Equal(1, room.Select(a => a.Gender).Distinct().Count(), "分组不符");
+                Equal(true, room.Count() <= 2, "超过双人房容量");
+                log.WriteLine("{0}：{1}", room.Key, string.Join("、", room.Select(a => a.StudentKey)));
+            }
+            log.WriteLine("复核通过：{0} 人，使用 {1} 间，余 {2} 床。", assignments.Count, result.UsedRoomCount, result.EmptyBedCount);
         }
 
         private static void RoomAllocation_RejectsUnknownGender()
